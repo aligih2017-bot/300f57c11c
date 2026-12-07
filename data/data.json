@@ -1,0 +1,16 @@
+{
+  "teilnehmer": [],
+  "fahrgemeinschaften": [],
+  "packliste": [
+    {"text":"Warme Wanderschuhe","done":false},
+    {"text":"Badesachen & Handtuch (Sauna)","done":false},
+    {"text":"Schlafanzug & Kuscheliges","done":false},
+    {"text":"Zahnbürste & Kulturbeutel","done":false},
+    {"text":"Ohrstöpsel","done":false},
+    {"text":"Ski-/Rodelklamotten falls vorhanden","done":false},
+    {"text":"Stirnlampe oder Taschenlampe","done":false},
+    {"text":"Ladekabel","done":false},
+    {"text":"Getränke & Snacks zum Teilen","done":false},
+    {"text":"Karten- oder Brettspiel","done":false}
+  ]
+}

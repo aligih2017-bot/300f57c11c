@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hüttenwochenende Oberaudorf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --offwhite: #faf6ee;
+    --forest: #2c4336;
+    --forest-deep: #1f3127;
+    --charcoal: #2a2b24;
+    --beige: #ede1c8;
+    --beige-line: #ddcda8;
+    --terracotta: #c1603e;
+    --terracotta-dark: #a84f32;
+    --caramel: #bd8743;
+    --muted: #867f6d;
+    --line: #e2d9c4;
+    --cream: #faf6ee;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    font-weight:400;
+    background:var(--offwhite);
+    color:var(--charcoal);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Bebas Neue',sans-serif; font-weight:400; letter-spacing:0.02em; margin:0; color:var(--charcoal);}
+  .sub{font-family:'Montserrat',sans-serif; font-weight:600;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  .nav{position:sticky; top:0; z-index:50; display:flex; justify-content:center; padding:16px 0; background:var(--forest);}
+  .nav-inner{display:flex; gap:22px; flex-wrap:wrap; justify-content:center; font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;}
+  .nav-inner a{text-decoration:none; color:var(--offwhite); opacity:0.82; transition:opacity .25s, color .25s;}
+  .nav-inner a:hover{opacity:1; color:var(--caramel);}
+
+  /* HERO */
+  .hero{position:relative; min-height:92vh; display:flex; align-items:flex-end; background:var(--forest-deep);}
+  .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.8;}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(31,49,39,0.25) 0%, rgba(31,49,39,0.6) 55%, rgba(31,49,39,0.97) 100%);}
+  .hero-content{position:relative; z-index:2; padding:60px 24px 48px; width:100%;}
+  .hero-eyebrow{font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--caramel); margin-bottom:10px;}
+  .hero h1{font-size:clamp(3.2rem, 11vw, 7rem); line-height:0.92; text-transform:uppercase; color:var(--offwhite);}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:14px 28px; margin-top:22px; font-size:1.05rem; color:var(--offwhite);}
+  .hero-meta div{display:flex; flex-direction:column;}
+  .hero-meta span.label{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--caramel); font-weight:600;}
+
+  .countdown{display:flex; gap:14px; margin-top:28px;}
+  .cd-box{background:rgba(250,246,238,0.1); border:1px solid rgba(250,246,238,0.25); border-radius:14px; padding:12px 16px; min-width:72px; text-align:center;}
+  .cd-box .num{font-family:'Bebas Neue',sans-serif; font-size:2.1rem; line-height:1; color:var(--offwhite);}
+  .cd-box .unit{font-size:0.65rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--beige);}
+
+  /* SECTIONS */
+  section{padding:84px 0;}
+
+  .kicker{font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--caramel); margin-bottom:8px; display:block;}
+  .sec-title{font-size:clamp(2.1rem, 5vw, 3.2rem); text-transform:uppercase; margin-bottom:34px; color:var(--charcoal);}
+
+  /* PROGRAMM TIMELINE */
+  .timeline{position:relative; padding-left:30px; border-left:2px solid var(--caramel); max-width:640px;}
+  .tl-item{position:relative; margin-bottom:38px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{content:""; position:absolute; left:-37px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--caramel); border:3px solid var(--offwhite);}
+  .tl-time{font-family:'Bebas Neue',sans-serif; font-size:1.7rem; color:var(--terracotta);}
+  .tl-text{font-size:1rem; margin-top:4px; color:var(--charcoal);}
+  .tl-note{margin-top:6px; font-size:0.9rem; color:var(--muted);}
+
+  /* INFO CARD (geteiltes Muster für Teilnehmer, Packliste, Host-Hinweis, Aktivitäten) */
+  .info-card{background:var(--beige); border:1px solid var(--beige-line); border-radius:20px; padding:28px;}
+
+  /* TEILNEHMER */
+  .teilnehmer-box{max-width:640px;}
+  .name-form{display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;}
+  .name-form input{flex:1; min-width:180px; padding:13px 16px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.95rem;}
+  .name-form input::placeholder{color:var(--muted);}
+  .btn{padding:13px 24px; border-radius:999px; border:none; background:var(--terracotta); color:var(--offwhite); font-weight:700; font-family:'Montserrat',sans-serif; font-size:0.9rem; cursor:pointer; transition:background .2s, transform .15s;}
+  .btn:hover{background:var(--terracotta-dark);}
+  .btn:active{transform:scale(0.97);}
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{background:rgba(189,135,67,0.16); border:1px solid rgba(189,135,67,0.45); color:var(--charcoal); padding:9px 18px; border-radius:999px; font-size:0.9rem; font-weight:500;}
+  .empty-note{color:var(--muted); font-size:0.9rem;}
+
+  /* UNTERKUNFT */
+  .gallery{display:grid; grid-template-columns:1.6fr 1fr; gap:10px; margin-bottom:34px;}
+  .gallery img{border-radius:16px; height:100%; object-fit:cover;}
+  .gallery-main{grid-row:span 2;}
+  .gallery-side{display:grid; grid-template-rows:1fr 1fr; gap:10px;}
+  .gallery-side img{height:100%;}
+  @media (max-width:700px){ .gallery{grid-template-columns:1fr;} .gallery-main{grid-row:auto;} .gallery-side{grid-template-columns:1fr 1fr; grid-template-rows:none;} }
+
+  .uk-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:start;}
+  @media (max-width:760px){ .uk-grid{grid-template-columns:1fr;} }
+  .uk-facts{display:flex; flex-wrap:wrap; gap:10px 24px; margin:18px 0 22px; font-size:0.92rem;}
+  .uk-facts b{display:block; font-family:'Bebas Neue',sans-serif; font-size:1.5rem; color:var(--terracotta);}
+  .amenity-list{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 18px;}
+  .amenity-list li{font-size:0.92rem; padding-left:20px; position:relative;}
+  .amenity-list li::before{content:"—"; position:absolute; left:0; color:var(--caramel);}
+  .host-note{margin-top:20px; padding:16px 20px; font-size:0.88rem;}
+
+  /* PACKLISTE */
+  .pack-box{max-width:640px;}
+  .pack-list{list-style:none; padding:0; margin:0 0 20px;}
+  .pack-item{display:flex; align-items:center; gap:14px; padding:13px 4px; border-bottom:1px solid var(--beige-line);}
+  .pack-item:last-child{border-bottom:none;}
+  .pack-item input[type=checkbox]{width:20px; height:20px; accent-color:var(--terracotta); cursor:pointer; flex-shrink:0;}
+  .pack-item label{flex:1; font-size:0.98rem; cursor:pointer;}
+  .pack-item.done label{text-decoration:line-through; opacity:0.5;}
+  .pack-add{display:flex; gap:10px;}
+  .pack-add input{flex:1; padding:13px 16px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif;}
+
+  /* RESTAURANTS/AKTIVITÄTEN */
+  .card-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:22px;}
+  .card{background:var(--beige); border:1px solid var(--beige-line); border-radius:18px; padding:24px;}
+  .card .tag{font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--terracotta); margin-bottom:10px; display:block;}
+  .card h3{font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:8px; color:var(--charcoal);}
+  .card p{font-size:0.9rem; color:var(--muted); line-height:1.5; margin:0;}
+
+  /* ANFAHRT */
+  .map-wrap{border-radius:20px; overflow:hidden; border:1px solid var(--beige-line); margin-bottom:24px;}
+  .map-wrap iframe{width:100%; height:380px; border:0; display:block;}
+  .anfahrt-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+  @media (max-width:700px){.anfahrt-grid{grid-template-columns:1fr;}}
+  .anfahrt-grid h3{font-family:'Montserrat',sans-serif; font-weight:600; font-size:1rem; margin-bottom:6px; color:var(--terracotta);}
+  .anfahrt-grid p{margin:0; font-size:0.92rem; color:var(--muted); line-height:1.5;}
+
+  /* FAHRGEMEINSCHAFTEN */
+  .fg-heading{font-family:'Montserrat',sans-serif; font-weight:600; font-size:1rem; margin-bottom:16px; color:var(--terracotta); text-transform:uppercase; letter-spacing:0.06em;}
+  .car-form{display:grid; grid-template-columns:1fr 1fr; gap:10px 12px;}
+  @media (max-width:560px){.car-form{grid-template-columns:1fr;}}
+  .car-form input{padding:12px 15px; border-radius:12px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.9rem;}
+  .car-form .btn{grid-column:1 / -1; justify-self:start; margin-top:4px;}
+  .car-form .plaetze-field{display:flex; flex-direction:column; gap:4px;}
+  .car-form .plaetze-field span{font-size:0.74rem; color:var(--muted); padding-left:4px;}
+  .car-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:22px;}
+  .car-card{background:var(--offwhite); border:1px solid var(--beige-line); border-radius:16px; padding:18px;}
+  .car-card .car-fahrer{font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--charcoal); letter-spacing:0.02em;}
+  .car-card .car-detail{font-size:0.82rem; color:var(--muted); margin-top:6px; line-height:1.5;}
+  .car-card .car-seats{font-size:0.8rem; font-weight:600; color:var(--terracotta); margin-top:10px;}
+  .car-card .car-mitfahrer{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .car-card .car-mitfahrer span{background:rgba(189,135,67,0.16); border:1px solid rgba(189,135,67,0.4); padding:4px 10px; border-radius:999px; font-size:0.78rem;}
+  .car-join{display:flex; gap:8px; margin-top:12px;}
+  .car-join input{flex:1; padding:9px 12px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); font-size:0.82rem;}
+  .car-join button{padding:9px 16px; border-radius:999px; border:none; background:var(--terracotta); color:var(--offwhite); font-size:0.8rem; font-weight:700; cursor:pointer;}
+  .car-join button:disabled{background:var(--muted); cursor:not-allowed;}
+  .car-full{font-size:0.8rem; color:var(--muted); margin-top:12px; font-style:italic;}
+
+  footer{padding:40px 0 60px; text-align:center; font-size:0.8rem; color:var(--muted); background:var(--forest); }
+  footer{color:var(--offwhite);}
+
+  .status-msg{font-size:0.8rem; margin-top:12px; color:var(--muted);}
+
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#programm">Programm</a>
+    <a href="#teilnehmer">Teilnehmer</a>
+    <a href="#unterkunft">Unterkunft</a>
+    <a href="#packliste">Packliste</a>
+    <a href="#aktivitaeten">Aktivitäten</a>
+    <a href="#anfahrt">Anfahrt</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <img src="bilder/unterkunft-1.jpg" alt="Das Abenteuerhaus in Oberaudorf">
+  <div class="hero-content wrap">
+    <span class="hero-eyebrow">Hüttenwochenende · Oberaudorf, Bayern</span>
+    <h1>Ab in die Berge</h1>
+    <div class="hero-meta">
+      <div><span class="label">Von</span>Fr, 11.12.2026 · 16:00</div>
+      <div><span class="label">Bis</span>So, 13.12.2026 · 10:00</div>
+      <div><span class="label">Wo</span>Abenteuerhaus, Oberaudorf</div>
+    </div>
+    <div class="countdown" id="countdown"></div>
+  </div>
+</header>
+
+<section id="programm">
+  <div class="wrap">
+    <span class="kicker">Ablauf</span>
+    <h2 class="sec-title">Programm & Zeitplan</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">Fr · ab 16:00</div>
+        <div class="tl-text">Ankunft im Abenteuerhaus</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">Fr – So</div>
+        <div class="tl-text">Programm entsteht vor Ort</div>
+        <div class="tl-note">Sauna, Rodelbahn, Loipe vor der Tür, See, Burgruine – wir entscheiden spontan, was am Wochenende dran ist. Siehe Vorschläge weiter unten.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">So · spätestens 10:00</div>
+        <div class="tl-text">Abfahrt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teilnehmer" style="padding-top:0;">
+  <div class="wrap">
+    <span class="kicker">Wer ist dabei</span>
+    <h2 class="sec-title">Teilnehmer</h2>
+    <div class="teilnehmer-box info-card">
+      <div class="name-form">
+        <input type="text" id="nameInput" placeholder="Dein Name" maxlength="30">
+        <button class="btn" id="nameBtn">Ich bin dabei!</button>
+      </div>
+      <div class="chip-row" id="teilnehmerList"></div>
+      <div class="status-msg" id="teilnehmerStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section id="unterkunft">
+  <div class="wrap">
+    <span class="kicker">Wo wir schlafen</span>
+    <h2 class="sec-title">Unterkunft</h2>
+
+    <div class="gallery">
+      <img class="gallery-main" src="bilder/unterkunft-1.jpg" alt="Außenansicht Abenteuerhaus">
+      <div class="gallery-side">
+        <img src="bilder/unterkunft-3.jpg" alt="Abenteuerhaus Detail">
+        <img src="bilder/zimmer-1.jpg" alt="Schlafzimmer">
+      </div>
+    </div>
+
+    <div class="uk-grid">
+      <div>
+        <h3 class="sub" style="font-size:1.3rem; margin-bottom:10px;">Abenteuerhaus in Bayern</h3>
+        <p class="muted" style="line-height:1.6; color:var(--muted);">450 Jahre altes bayerisches Bauernhaus am Fuß des Schlossbergs in Oberaudorf. Die Gastgeber Anna &amp; Tyler wohnen in der alten Tenne direkt nebenan, wir haben das ganze Haus für uns, mit eigenem Eingang. Die Loipe verläuft direkt vor der Tür, der Luegsteinsee ist rund 300 m entfernt, zur Auerburg-Ruine sind es etwa 5 Minuten bergauf.</p>
+
+        <div class="uk-facts">
+          <div><b>12</b>Gäste</div>
+          <div><b>6</b>Schlafzimmer</div>
+          <div><b>11</b>Betten</div>
+          <div><b>2,5</b>Bäder</div>
+          <div><b>4,86</b>★ (119 Bew.)</div>
+        </div>
+
+        <div class="host-note info-card">Hinweis der Gastgeber: Das Haus liegt neben den Bahngleisen, schallisolierte Fenster (seit 2017) und Ohrstöpsel sind vorhanden. Keine Partys/JGA. Kurtaxe 2&nbsp;€/Nacht pro Person (vor Ort, bar).</div>
+      </div>
+
+      <div>
+        <h3 class="sub" style="font-size:1rem; margin-bottom:14px; text-transform:uppercase; letter-spacing:0.06em;">Ausstattung</h3>
+        <ul class="amenity-list">
+          <li>Küche</li>
+          <li>WLAN</li>
+          <li>Private Sauna</li>
+          <li>Kamin</li>
+          <li>Kostenloser Parkplatz</li>
+          <li>Waschmaschine</li>
+          <li>Innenhof / Balkon</li>
+          <li>Babybett</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packliste">
+  <div class="wrap">
+    <span class="kicker">Nicht vergessen</span>
+    <h2 class="sec-title">Packliste</h2>
+    <div class="pack-box info-card">
+      <ul class="pack-list" id="packList"></ul>
+      <div class="pack-add">
+        <input type="text" id="packInput" placeholder="Eigenen Punkt hinzufügen" maxlength="40">
+        <button class="btn" id="packBtn">+</button>
+      </div>
+      <div class="status-msg" id="packStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section id="aktivitaeten">
+  <div class="wrap">
+    <span class="kicker">In der Nähe</span>
+    <h2 class="sec-title">Restaurants & Aktivitäten</h2>
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag">Essen</span>
+        <h3>Das Bernhards</h3>
+        <p>Marienplatz 2, Oberaudorf. Rustikal-gemütlich, Schweizer Klassiker auf der Karte, zentral im Ort gelegen.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Winter</span>
+        <h3>Rodelbahn Hocheck</h3>
+        <p>3 km lang, 25 Kurven, TÜV-zertifiziert, kostenlos. Leihrodel an der Talstation. Mehrmals wöchentlich Flutlicht bis 21 Uhr.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Winter</span>
+        <h3>Skigebiet Hocheck</h3>
+        <p>4er-Sesselbahn plus Schlepplifte. Talstation Carl-Hagen-Straße 7, ca. 10 Gehminuten vom Bahnhof.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Entspannen</span>
+        <h3>Sauna im Haus</h3>
+        <p>Private Sauna direkt in der Unterkunft, kein Ausflug nötig.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Draußen</span>
+        <h3>Langlaufloipe</h3>
+        <p>Verläuft laut Gastgeber direkt vor der Tür des Hauses.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Spaziergang</span>
+        <h3>Luegsteinsee & Auerburg-Ruine</h3>
+        <p>See rund 300 m entfernt, Ruine auf dem Schlossberg in ca. 5 Minuten Fußweg erreichbar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="anfahrt">
+  <div class="wrap">
+    <span class="kicker">Wie wir hinkommen</span>
+    <h2 class="sec-title">Anfahrt</h2>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps?q=Oberaudorf,+Bayern&output=embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="anfahrt-grid">
+      <div>
+        <h3>Adresse</h3>
+        <p>Oberaudorf, Oberbayern. Die genaue Hausadresse teilt Airbnb erst nach Buchungsbestätigung mit – kommt dann per Nachricht.</p>
+      </div>
+      <div>
+        <h3>Zeiten</h3>
+        <p>Ankunft ab Freitag 16:00 Uhr, Abfahrt spätestens Sonntag 10:00 Uhr. Kostenloser Parkplatz ist direkt am Haus vorhanden.</p>
+      </div>
+    </div>
+
+    <div class="fahrgemeinschaft-block" style="margin-top:50px;">
+      <div class="fg-heading">Fahrgemeinschaften</div>
+      <div class="car-add info-card">
+        <div class="car-form">
+          <input id="carFahrer" placeholder="Dein Name (Fahrer:in)" maxlength="30">
+          <input id="carVon" placeholder="Abfahrtsort" maxlength="40">
+          <input id="carHin" placeholder="Hinfahrt, z. B. Fr 16:00" maxlength="30">
+          <input id="carRueck" placeholder="Rückfahrt, z. B. So 10:00" maxlength="30">
+          <div class="plaetze-field">
+            <input id="carPlaetze" type="number" min="1" max="4" value="4">
+            <span>Freie Plätze (ohne dich), max. 4</span>
+          </div>
+          <button class="btn" id="carBtn">Auto anbieten</button>
+        </div>
+      </div>
+      <div class="car-grid" id="carGrid"></div>
+      <div class="status-msg" id="carStatus"></div>
+    </div>
+  </div>
+</section>
+
+<footer>Hüttenwochenende Oberaudorf · 11.–13. Dezember 2026</footer>
+
+<script>
+/* ---------- Countdown ---------- */
+(function(){
+  const target = new Date('2026-12-11T16:00:00');
+  const el = document.getElementById('countdown');
+  function render(){
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000); diff -= d*86400000;
+    const h = Math.floor(diff / 3600000); diff -= h*3600000;
+    const m = Math.floor(diff / 60000); diff -= m*60000;
+    const s = Math.floor(diff / 1000);
+    el.innerHTML = [
+      [d,'Tage'],[h,'Std'],[m,'Min'],[s,'Sek']
+    ].map(([v,u]) => `<div class="cd-box"><div class="num">${String(v).padStart(2,'0')}</div><div class="unit">${u}</div></div>`).join('');
+  }
+  render();
+  setInterval(render, 1000);
+})();
+
+/* ---------- Shared data via GitHub Contents API ---------- */
+const GH_CONFIG = {
+  owner: 'aligih2017-bot',
+  repo: '300f57c11c',
+  path: 'data/data.json',
+  branch: 'main',
+  token: '' // wird nach dem Setup eingetragen, siehe README
+};
+
+const DEFAULT_DATA = {
+  teilnehmer: [],
+  fahrgemeinschaften: [],
+  packliste: [
+    {text:'Warme Wanderschuhe', done:false},
+    {text:'Badesachen & Handtuch (Sauna)', done:false},
+    {text:'Schlafanzug & Kuscheliges', done:false},
+    {text:'Zahnbürste & Kulturbeutel', done:false},
+    {text:'Ohrstöpsel', done:false},
+    {text:'Ski-/Rodelklamotten falls vorhanden', done:false},
+    {text:'Stirnlampe oder Taschenlampe', done:false},
+    {text:'Ladekabel', done:false},
+    {text:'Getränke & Snacks zum Teilen', done:false},
+    {text:'Karten- oder Brettspiel', done:false}
+  ]
+};
+
+let ghState = { sha: null, data: null, connected: false };
+
+async function ghLoad(){
+  try{
+    const res = await fetch(`https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}?ref=${GH_CONFIG.branch}`, {
+      headers:{ Accept:'application/vnd.github+json' }
+    });
+    if(res.status === 404){
+      ghState.data = DEFAULT_DATA; ghState.sha = null; ghState.connected = true;
+      return;
+    }
+    if(!res.ok) throw new Error('load failed: ' + res.status);
+    const json = await res.json();
+    ghState.sha = json.sha;
+    ghState.data = JSON.parse(decodeURIComponent(escape(atob(json.content))));
+    ghState.connected = true;
+  }catch(e){
+    console.warn('GitHub-Datenspeicher nicht erreichbar, nutze lokale Kopie.', e);
+    ghState.data = DEFAULT_DATA;
+    ghState.connected = false;
+  }
+}
+
+async function ghSave(message){
+  if(!GH_CONFIG.token){
+    document.querySelectorAll('.status-msg').forEach(e => e.textContent = 'Noch nicht live verbunden – Änderung bleibt nur bei dir sichtbar, bis das Setup fertig ist.');
+    return false;
+  }
+  const body = {
+    message,
+    content: btoa(unescape(encodeURIComponent(JSON.stringify(ghState.data, null, 2)))),
+    branch: GH_CONFIG.branch
+  };
+  if(ghState.sha) body.sha = ghState.sha;
+  try{
+    const res = await fetch(`https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}`, {
+      method:'PUT',
+      headers:{
+        'Accept':'application/vnd.github+json',
+        'Authorization': 'Bearer ' + GH_CONFIG.token
+      },
+      body: JSON.stringify(body)
+    });
+    if(res.status === 409){
+      await ghLoad();
+      return 'conflict';
+    }
+    if(!res.ok) throw new Error('save failed: ' + res.status);
+    const json = await res.json();
+    ghState.sha = json.content.sha;
+    return true;
+  }catch(e){
+    console.error(e);
+    return false;
+  }
+}
+
+function renderTeilnehmer(){
+  const list = document.getElementById('teilnehmerList');
+  const names = ghState.data.teilnehmer || [];
+  list.innerHTML = names.length
+    ? names.map(n => `<span class="chip">${escapeHtml(n)}</span>`).join('')
+    : '';
+  document.getElementById('teilnehmerStatus').textContent = names.length ? '' : 'Noch niemand eingetragen – sei der/die Erste!';
+}
+
+function renderPackliste(){
+  const list = document.getElementById('packList');
+  const items = ghState.data.packliste || [];
+  list.innerHTML = items.map((it, i) => `
+    <li class="pack-item ${it.done ? 'done':''}">
+      <input type="checkbox" id="pack-${i}" ${it.done ? 'checked':''} onchange="togglePack(${i})">
+      <label for="pack-${i}">${escapeHtml(it.text)}</label>
+    </li>
+  `).join('');
+}
+
+function renderCars(){
+  const grid = document.getElementById('carGrid');
+  const cars = ghState.data.fahrgemeinschaften || [];
+  if(!cars.length){
+    grid.innerHTML = '';
+    document.getElementById('carStatus').textContent = 'Noch kein Auto eingetragen.';
+    return;
+  }
+  document.getElementById('carStatus').textContent = '';
+  grid.innerHTML = cars.map(car => {
+    const frei = car.plaetze - (car.mitfahrer||[]).length;
+    const mitfahrerHtml = (car.mitfahrer||[]).map(n => `<span>${escapeHtml(n)}</span>`).join('');
+    const joinHtml = frei > 0
+      ? `<div class="car-join">
+           <input type="text" id="join-${car.id}" placeholder="Dein Name" maxlength="30">
+           <button onclick="joinCar('${car.id}')">Mitfahren</button>
+         </div>`
+      : `<div class="car-full">Auto ist voll</div>`;
+    return `
+      <div class="car-card">
+        <div class="car-fahrer">${escapeHtml(car.fahrer)}</div>
+        <div class="car-detail">Von: ${escapeHtml(car.von || '—')}</div>
+        <div class="car-detail">Hin: ${escapeHtml(car.hin || '—')} · Rück: ${escapeHtml(car.rueck || '—')}</div>
+        <div class="car-seats">${Math.max(frei,0)} / ${car.plaetze} Plätze frei</div>
+        <div class="car-mitfahrer">${mitfahrerHtml}</div>
+        ${joinHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+async function addCar(){
+  const fahrer = document.getElementById('carFahrer').value.trim();
+  const von = document.getElementById('carVon').value.trim();
+  const hin = document.getElementById('carHin').value.trim();
+  const rueck = document.getElementById('carRueck').value.trim();
+  let plaetze = parseInt(document.getElementById('carPlaetze').value, 10);
+  if(!fahrer){ document.getElementById('carStatus').textContent = 'Bitte deinen Namen eintragen.'; return; }
+  if(!plaetze || plaetze < 1) plaetze = 1;
+  if(plaetze > 4) plaetze = 4;
+  const car = { id: 'car-' + Date.now() + '-' + Math.floor(Math.random()*1000), fahrer, von, hin, rueck, plaetze, mitfahrer: [] };
+  ghState.data.fahrgemeinschaften = [...(ghState.data.fahrgemeinschaften||[]), car];
+  renderCars();
+  document.getElementById('carFahrer').value = '';
+  document.getElementById('carVon').value = '';
+  document.getElementById('carHin').value = '';
+  document.getElementById('carRueck').value = '';
+  document.getElementById('carPlaetze').value = 4;
+  const ok = await ghSave(`Auto von ${fahrer} hinzugefügt`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
+  if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
+}
+
+async function joinCar(carId){
+  const input = document.getElementById('join-' + carId);
+  const name = input.value.trim();
+  if(!name) return;
+  const car = (ghState.data.fahrgemeinschaften||[]).find(c => c.id === carId);
+  if(!car) return;
+  if(car.mitfahrer.length >= car.plaetze){ renderCars(); return; }
+  if(car.mitfahrer.some(n => n.toLowerCase() === name.toLowerCase())) return;
+  car.mitfahrer.push(name);
+  renderCars();
+  const ok = await ghSave(`${name} fährt mit bei ${car.fahrer}`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
+  if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+async function addTeilnehmer(){
+  const input = document.getElementById('nameInput');
+  const name = input.value.trim();
+  if(!name) return;
+  if((ghState.data.teilnehmer||[]).some(n => n.toLowerCase() === name.toLowerCase())){
+    document.getElementById('teilnehmerStatus').textContent = 'Steht schon auf der Liste.';
+    return;
+  }
+  ghState.data.teilnehmer = [...(ghState.data.teilnehmer||[]), name];
+  renderTeilnehmer();
+  input.value = '';
+  const ok = await ghSave(`Teilnehmer: ${name} hinzugefügt`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); }
+  if(ok === true) document.getElementById('teilnehmerStatus').textContent = 'Gespeichert für alle sichtbar.';
+}
+
+async function togglePack(i){
+  ghState.data.packliste[i].done = !ghState.data.packliste[i].done;
+  renderPackliste();
+  const ok = await ghSave(`Packliste aktualisiert`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); }
+  if(ok === true) document.getElementById('packStatus').textContent = 'Gespeichert für alle sichtbar.';
+}
+
+async function addPackItem(){
+  const input = document.getElementById('packInput');
+  const text = input.value.trim();
+  if(!text) return;
+  ghState.data.packliste = [...(ghState.data.packliste||[]), {text, done:false}];
+  renderPackliste();
+  input.value = '';
+  const ok = await ghSave(`Packliste: ${text} hinzugefügt`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); }
+  if(ok === true) document.getElementById('packStatus').textContent = 'Gespeichert für alle sichtbar.';
+}
+
+document.getElementById('nameBtn').addEventListener('click', addTeilnehmer);
+document.getElementById('nameInput').addEventListener('keydown', e => { if(e.key==='Enter') addTeilnehmer(); });
+document.getElementById('packBtn').addEventListener('click', addPackItem);
+document.getElementById('packInput').addEventListener('keydown', e => { if(e.key==='Enter') addPackItem(); });
+document.getElementById('carBtn').addEventListener('click', addCar);
+
+(async function init(){
+  await ghLoad();
+  renderTeilnehmer();
+  renderPackliste();
+  renderCars();
+})();
+</script>
+
+</body>
+</html>
