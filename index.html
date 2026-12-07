@@ -137,25 +137,20 @@
   .anfahrt-grid p{margin:0; font-size:0.92rem; color:var(--muted); line-height:1.5;}
 
   /* FAHRGEMEINSCHAFTEN */
-  .fg-heading{font-family:'Montserrat',sans-serif; font-weight:600; font-size:1rem; margin-bottom:16px; color:var(--terracotta); text-transform:uppercase; letter-spacing:0.06em;}
-  .car-form{display:grid; grid-template-columns:1fr 1fr; gap:10px 12px;}
-  @media (max-width:560px){.car-form{grid-template-columns:1fr;}}
-  .car-form input{padding:12px 15px; border-radius:12px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.9rem;}
-  .car-form .btn{grid-column:1 / -1; justify-self:start; margin-top:4px;}
-  .car-form .plaetze-field{display:flex; flex-direction:column; gap:4px;}
-  .car-form .plaetze-field span{font-size:0.74rem; color:var(--muted); padding-left:4px;}
-  .car-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:22px;}
-  .car-card{background:var(--offwhite); border:1px solid var(--beige-line); border-radius:16px; padding:18px;}
-  .car-card .car-fahrer{font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--charcoal); letter-spacing:0.02em;}
-  .car-card .car-detail{font-size:0.82rem; color:var(--muted); margin-top:6px; line-height:1.5;}
-  .car-card .car-seats{font-size:0.8rem; font-weight:600; color:var(--terracotta); margin-top:10px;}
-  .car-card .car-mitfahrer{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
-  .car-card .car-mitfahrer span{background:rgba(189,135,67,0.16); border:1px solid rgba(189,135,67,0.4); padding:4px 10px; border-radius:999px; font-size:0.78rem;}
-  .car-join{display:flex; gap:8px; margin-top:12px;}
-  .car-join input{flex:1; padding:9px 12px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); font-size:0.82rem;}
-  .car-join button{padding:9px 16px; border-radius:999px; border:none; background:var(--terracotta); color:var(--offwhite); font-size:0.8rem; font-weight:700; cursor:pointer;}
-  .car-join button:disabled{background:var(--muted); cursor:not-allowed;}
-  .car-full{font-size:0.8rem; color:var(--muted); margin-top:12px; font-style:italic;}
+  .fg-heading{font-family:'Montserrat',sans-serif; font-weight:600; font-size:1rem; margin-bottom:10px; color:var(--terracotta); text-transform:uppercase; letter-spacing:0.06em;}
+  .fg-intro{font-size:0.88rem; color:var(--muted); margin:0 0 20px;}
+  .car-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:16px;}
+  .car-card{background:var(--offwhite); border:1px solid var(--beige-line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px;}
+  .car-card-top{display:flex; align-items:center; gap:12px;}
+  .car-img{width:76px; height:auto; flex-shrink:0;}
+  .car-color-label{font-family:'Bebas Neue',sans-serif; font-size:1.15rem; color:var(--charcoal); letter-spacing:0.02em;}
+  .car-seats-badge{font-size:0.78rem; font-weight:700; color:var(--terracotta); margin-top:2px;}
+  .car-trip-fields{display:flex; flex-direction:column; gap:8px;}
+  .car-field{padding:9px 12px; border-radius:10px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.82rem; width:100%;}
+  .car-seats-list{display:flex; flex-direction:column; gap:6px; border-top:1px dashed var(--beige-line); padding-top:10px;}
+  .seat-row{display:flex; align-items:center; gap:8px;}
+  .seat-label{font-size:0.76rem; color:var(--muted); width:98px; flex-shrink:0;}
+  .seat-input{flex:1; padding:7px 10px; border-radius:8px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.82rem; width:100%; min-width:0;}
 
   footer{padding:40px 0 60px; text-align:center; font-size:0.8rem; color:var(--muted); background:var(--forest); }
   footer{color:var(--offwhite);}
@@ -358,19 +353,7 @@
 
     <div class="fahrgemeinschaft-block" style="margin-top:50px;">
       <div class="fg-heading">Fahrgemeinschaften</div>
-      <div class="car-add info-card">
-        <div class="car-form">
-          <input id="carFahrer" placeholder="Dein Name (Fahrer:in)" maxlength="30">
-          <input id="carVon" placeholder="Abfahrtsort" maxlength="40">
-          <input id="carHin" placeholder="Hinfahrt, z. B. Fr 16:00" maxlength="30">
-          <input id="carRueck" placeholder="Rückfahrt, z. B. So 10:00" maxlength="30">
-          <div class="plaetze-field">
-            <input id="carPlaetze" type="number" min="1" max="4" value="4">
-            <span>Freie Plätze (ohne dich), max. 4</span>
-          </div>
-          <button class="btn" id="carBtn">Auto anbieten</button>
-        </div>
-      </div>
+      <p class="fg-intro">Sucht euch ein Auto aus, tragt Abfahrtsort und Zeiten ein und schreibt eure Namen auf die Plätze.</p>
       <div class="car-grid" id="carGrid"></div>
       <div class="status-msg" id="carStatus"></div>
     </div>
@@ -408,9 +391,18 @@ const GH_CONFIG = {
   token: '' // wird nach dem Setup eingetragen, siehe README
 };
 
+const CAR_COLORS = ['gruen','rot','blau','gelb','weiss','schwarz'];
+const CAR_LABELS = { gruen:'Auto Grün', rot:'Auto Rot', blau:'Auto Blau', gelb:'Auto Gelb', weiss:'Auto Weiß', schwarz:'Auto Schwarz' };
+const SEAT_KEYS = ['fahrer','beifahrer','fondLinks','fondRechts'];
+const SEAT_LABELS = { fahrer:'Fahrer:in', beifahrer:'Beifahrer:in', fondLinks:'Fond links', fondRechts:'Fond rechts' };
+
+function emptyCar(id){
+  return { id, von:'', hin:'', rueck:'', sitze:{ fahrer:'', beifahrer:'', fondLinks:'', fondRechts:'' } };
+}
+
 const DEFAULT_DATA = {
   teilnehmer: [],
-  fahrgemeinschaften: [],
+  fahrgemeinschaften: CAR_COLORS.map(emptyCar),
   packliste: [
     {text:'Warme Wanderschuhe', done:false},
     {text:'Duschhandtuch (sonst 3€/Stück beim Gastgeber dazubuchen)', done:false},
@@ -428,25 +420,26 @@ const DEFAULT_DATA = {
 
 let ghState = { sha: null, data: null, connected: false };
 
-const CAR_ID_RE = /^car-[0-9]+-[0-9]+$/;
-
 function sanitizeData(data){
   const safe = data && typeof data === 'object' ? data : {};
   const teilnehmer = Array.isArray(safe.teilnehmer) ? safe.teilnehmer.filter(n => typeof n === 'string').slice(0,200) : [];
   const packliste = Array.isArray(safe.packliste) ? safe.packliste
     .filter(it => it && typeof it.text === 'string')
     .map(it => ({ text: it.text.slice(0,80), done: !!it.done })) : [];
-  const fahrgemeinschaften = Array.isArray(safe.fahrgemeinschaften) ? safe.fahrgemeinschaften
-    .filter(c => c && typeof c.id === 'string' && CAR_ID_RE.test(c.id) && typeof c.fahrer === 'string')
-    .map(c => ({
-      id: c.id,
-      fahrer: String(c.fahrer).slice(0,40),
-      von: typeof c.von === 'string' ? c.von.slice(0,60) : '',
-      hin: typeof c.hin === 'string' ? c.hin.slice(0,40) : '',
-      rueck: typeof c.rueck === 'string' ? c.rueck.slice(0,40) : '',
-      plaetze: Math.min(4, Math.max(1, Number.isInteger(c.plaetze) ? c.plaetze : parseInt(c.plaetze,10) || 1)),
-      mitfahrer: Array.isArray(c.mitfahrer) ? c.mitfahrer.filter(n => typeof n === 'string').slice(0,4).map(n => n.slice(0,40)) : []
-    })) : [];
+  const rawCars = Array.isArray(safe.fahrgemeinschaften) ? safe.fahrgemeinschaften : [];
+  const fahrgemeinschaften = CAR_COLORS.map(id => {
+    const match = rawCars.find(c => c && c.id === id) || {};
+    const rawSitze = match.sitze && typeof match.sitze === 'object' ? match.sitze : {};
+    const sitze = {};
+    SEAT_KEYS.forEach(k => { sitze[k] = typeof rawSitze[k] === 'string' ? rawSitze[k].slice(0,30) : ''; });
+    return {
+      id,
+      von: typeof match.von === 'string' ? match.von.slice(0,60) : '',
+      hin: typeof match.hin === 'string' ? match.hin.slice(0,40) : '',
+      rueck: typeof match.rueck === 'string' ? match.rueck.slice(0,40) : '',
+      sitze
+    };
+  });
   return { teilnehmer, packliste, fahrgemeinschaften };
 }
 
@@ -531,72 +524,64 @@ function renderPackliste(){
 function renderCars(){
   const grid = document.getElementById('carGrid');
   const cars = ghState.data.fahrgemeinschaften || [];
-  if(!cars.length){
-    grid.innerHTML = '';
-    document.getElementById('carStatus').textContent = 'Noch kein Auto eingetragen.';
-    return;
-  }
   document.getElementById('carStatus').textContent = '';
   grid.innerHTML = cars.map(car => {
-    const frei = car.plaetze - (car.mitfahrer||[]).length;
-    const mitfahrerHtml = (car.mitfahrer||[]).map(n => `<span>${escapeHtml(n)}</span>`).join('');
-    const joinHtml = frei > 0
-      ? `<div class="car-join">
-           <input type="text" class="join-name-input" placeholder="Dein Name" maxlength="30">
-           <button class="join-btn" data-car-id="${escapeHtml(car.id)}">Mitfahren</button>
-         </div>`
-      : `<div class="car-full">Auto ist voll</div>`;
+    const belegt = SEAT_KEYS.filter(k => (car.sitze[k]||'').trim()).length;
+    const frei = SEAT_KEYS.length - belegt;
+    const seatRows = SEAT_KEYS.map(k => `
+      <div class="seat-row">
+        <span class="seat-label">${escapeHtml(SEAT_LABELS[k])}</span>
+        <input type="text" class="seat-input" data-car-id="${escapeHtml(car.id)}" data-seat="${k}" maxlength="30" placeholder="Name" value="${escapeHtml(car.sitze[k]||'')}">
+      </div>
+    `).join('');
     return `
       <div class="car-card">
-        <div class="car-fahrer">${escapeHtml(car.fahrer)}</div>
-        <div class="car-detail">Von: ${escapeHtml(car.von || '—')}</div>
-        <div class="car-detail">Hin: ${escapeHtml(car.hin || '—')} · Rück: ${escapeHtml(car.rueck || '—')}</div>
-        <div class="car-seats">${Math.max(frei,0)} / ${car.plaetze} Plätze frei</div>
-        <div class="car-mitfahrer">${mitfahrerHtml}</div>
-        ${joinHtml}
+        <div class="car-card-top">
+          <img src="bilder/autos/auto-${car.id}.png" alt="${escapeHtml(CAR_LABELS[car.id])}" class="car-img">
+          <div>
+            <div class="car-color-label">${escapeHtml(CAR_LABELS[car.id])}</div>
+            <div class="car-seats-badge" id="seats-badge-${escapeHtml(car.id)}">${frei} / ${SEAT_KEYS.length} Plätze frei</div>
+          </div>
+        </div>
+        <div class="car-trip-fields">
+          <input type="text" class="car-field" data-car-id="${escapeHtml(car.id)}" data-trip="von" maxlength="60" placeholder="Abfahrtsort" value="${escapeHtml(car.von||'')}">
+          <input type="text" class="car-field" data-car-id="${escapeHtml(car.id)}" data-trip="hin" maxlength="40" placeholder="Hinfahrt, z. B. Fr 16:00" value="${escapeHtml(car.hin||'')}">
+          <input type="text" class="car-field" data-car-id="${escapeHtml(car.id)}" data-trip="rueck" maxlength="40" placeholder="Rückfahrt, z. B. So 10:00" value="${escapeHtml(car.rueck||'')}">
+        </div>
+        <div class="car-seats-list">${seatRows}</div>
       </div>
     `;
   }).join('');
-  grid.querySelectorAll('.join-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const input = btn.parentElement.querySelector('.join-name-input');
-      joinCar(btn.dataset.carId, input.value);
-    });
+  grid.querySelectorAll('.car-field').forEach(inp => {
+    inp.addEventListener('change', () => updateCarTrip(inp.dataset.carId, inp.dataset.trip, inp.value));
+  });
+  grid.querySelectorAll('.seat-input').forEach(inp => {
+    inp.addEventListener('change', () => updateCarSeat(inp.dataset.carId, inp.dataset.seat, inp.value));
   });
 }
 
-async function addCar(){
-  const fahrer = document.getElementById('carFahrer').value.trim();
-  const von = document.getElementById('carVon').value.trim();
-  const hin = document.getElementById('carHin').value.trim();
-  const rueck = document.getElementById('carRueck').value.trim();
-  let plaetze = parseInt(document.getElementById('carPlaetze').value, 10);
-  if(!fahrer){ document.getElementById('carStatus').textContent = 'Bitte deinen Namen eintragen.'; return; }
-  if(!plaetze || plaetze < 1) plaetze = 1;
-  if(plaetze > 4) plaetze = 4;
-  const car = { id: 'car-' + Date.now() + '-' + Math.floor(Math.random()*1000), fahrer, von, hin, rueck, plaetze, mitfahrer: [] };
-  ghState.data.fahrgemeinschaften = [...(ghState.data.fahrgemeinschaften||[]), car];
-  renderCars();
-  document.getElementById('carFahrer').value = '';
-  document.getElementById('carVon').value = '';
-  document.getElementById('carHin').value = '';
-  document.getElementById('carRueck').value = '';
-  document.getElementById('carPlaetze').value = 4;
-  const ok = await ghSave(`Auto von ${fahrer} hinzugefügt`);
+async function updateCarTrip(carId, field, rawValue){
+  const car = (ghState.data.fahrgemeinschaften||[]).find(c => c.id === carId);
+  if(!car) return;
+  const maxLen = field === 'von' ? 60 : 40;
+  const value = rawValue.trim().slice(0, maxLen);
+  if(car[field] === value) return;
+  car[field] = value;
+  const ok = await ghSave(`Fahrgemeinschaft ${carId}: ${field} aktualisiert`);
   if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
   if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
-async function joinCar(carId, rawName){
-  const name = (rawName || '').trim();
-  if(!name) return;
+async function updateCarSeat(carId, seatKey, rawValue){
   const car = (ghState.data.fahrgemeinschaften||[]).find(c => c.id === carId);
   if(!car) return;
-  if(car.mitfahrer.length >= car.plaetze){ renderCars(); return; }
-  if(car.mitfahrer.some(n => n.toLowerCase() === name.toLowerCase())) return;
-  car.mitfahrer.push(name);
-  renderCars();
-  const ok = await ghSave(`${name} fährt mit bei ${car.fahrer}`);
+  const value = rawValue.trim().slice(0, 30);
+  if(car.sitze[seatKey] === value) return;
+  car.sitze[seatKey] = value;
+  const belegt = SEAT_KEYS.filter(k => (car.sitze[k]||'').trim()).length;
+  const badge = document.getElementById('seats-badge-' + carId);
+  if(badge) badge.textContent = `${SEAT_KEYS.length - belegt} / ${SEAT_KEYS.length} Plätze frei`;
+  const ok = await ghSave(`Fahrgemeinschaft ${carId}: ${seatKey} aktualisiert`);
   if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
   if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
@@ -645,7 +630,6 @@ document.getElementById('nameBtn').addEventListener('click', addTeilnehmer);
 document.getElementById('nameInput').addEventListener('keydown', e => { if(e.key==='Enter') addTeilnehmer(); });
 document.getElementById('packBtn').addEventListener('click', addPackItem);
 document.getElementById('packInput').addEventListener('keydown', e => { if(e.key==='Enter') addPackItem(); });
-document.getElementById('carBtn').addEventListener('click', addCar);
 
 (async function init(){
   await ghLoad();
