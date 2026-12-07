@@ -416,6 +416,28 @@ const DEFAULT_DATA = {
 
 let ghState = { sha: null, data: null, connected: false };
 
+const CAR_ID_RE = /^car-[0-9]+-[0-9]+$/;
+
+function sanitizeData(data){
+  const safe = data && typeof data === 'object' ? data : {};
+  const teilnehmer = Array.isArray(safe.teilnehmer) ? safe.teilnehmer.filter(n => typeof n === 'string').slice(0,200) : [];
+  const packliste = Array.isArray(safe.packliste) ? safe.packliste
+    .filter(it => it && typeof it.text === 'string')
+    .map(it => ({ text: it.text.slice(0,80), done: !!it.done })) : [];
+  const fahrgemeinschaften = Array.isArray(safe.fahrgemeinschaften) ? safe.fahrgemeinschaften
+    .filter(c => c && typeof c.id === 'string' && CAR_ID_RE.test(c.id) && typeof c.fahrer === 'string')
+    .map(c => ({
+      id: c.id,
+      fahrer: String(c.fahrer).slice(0,40),
+      von: typeof c.von === 'string' ? c.von.slice(0,60) : '',
+      hin: typeof c.hin === 'string' ? c.hin.slice(0,40) : '',
+      rueck: typeof c.rueck === 'string' ? c.rueck.slice(0,40) : '',
+      plaetze: Math.min(4, Math.max(1, Number.isInteger(c.plaetze) ? c.plaetze : parseInt(c.plaetze,10) || 1)),
+      mitfahrer: Array.isArray(c.mitfahrer) ? c.mitfahrer.filter(n => typeof n === 'string').slice(0,4).map(n => n.slice(0,40)) : []
+    })) : [];
+  return { teilnehmer, packliste, fahrgemeinschaften };
+}
+
 async function ghLoad(){
   try{
     const res = await fetch(`https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}?ref=${GH_CONFIG.branch}`, {
@@ -428,7 +450,7 @@ async function ghLoad(){
     if(!res.ok) throw new Error('load failed: ' + res.status);
     const json = await res.json();
     ghState.sha = json.sha;
-    ghState.data = JSON.parse(decodeURIComponent(escape(atob(json.content))));
+    ghState.data = sanitizeData(JSON.parse(decodeURIComponent(escape(atob(json.content)))));
     ghState.connected = true;
   }catch(e){
     console.warn('GitHub-Datenspeicher nicht erreichbar, nutze lokale Kopie.', e);
@@ -485,10 +507,13 @@ function renderPackliste(){
   const items = ghState.data.packliste || [];
   list.innerHTML = items.map((it, i) => `
     <li class="pack-item ${it.done ? 'done':''}">
-      <input type="checkbox" id="pack-${i}" ${it.done ? 'checked':''} onchange="togglePack(${i})">
+      <input type="checkbox" id="pack-${i}" data-idx="${i}" ${it.done ? 'checked':''}>
       <label for="pack-${i}">${escapeHtml(it.text)}</label>
     </li>
   `).join('');
+  list.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', () => togglePack(parseInt(cb.dataset.idx,10)));
+  });
 }
 
 function renderCars(){
@@ -505,8 +530,8 @@ function renderCars(){
     const mitfahrerHtml = (car.mitfahrer||[]).map(n => `<span>${escapeHtml(n)}</span>`).join('');
     const joinHtml = frei > 0
       ? `<div class="car-join">
-           <input type="text" id="join-${car.id}" placeholder="Dein Name" maxlength="30">
-           <button onclick="joinCar('${car.id}')">Mitfahren</button>
+           <input type="text" class="join-name-input" placeholder="Dein Name" maxlength="30">
+           <button class="join-btn" data-car-id="${escapeHtml(car.id)}">Mitfahren</button>
          </div>`
       : `<div class="car-full">Auto ist voll</div>`;
     return `
@@ -520,6 +545,12 @@ function renderCars(){
       </div>
     `;
   }).join('');
+  grid.querySelectorAll('.join-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = btn.parentElement.querySelector('.join-name-input');
+      joinCar(btn.dataset.carId, input.value);
+    });
+  });
 }
 
 async function addCar(){
@@ -544,9 +575,8 @@ async function addCar(){
   if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
-async function joinCar(carId){
-  const input = document.getElementById('join-' + carId);
-  const name = input.value.trim();
+async function joinCar(carId, rawName){
+  const name = (rawName || '').trim();
   if(!name) return;
   const car = (ghState.data.fahrgemeinschaften||[]).find(c => c.id === carId);
   if(!car) return;
