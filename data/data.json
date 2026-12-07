@@ -3,7 +3,8 @@
   "fahrgemeinschaften": [],
   "packliste": [
     {"text":"Warme Wanderschuhe","done":false},
-    {"text":"Badesachen & Handtuch (Sauna)","done":false},
+    {"text":"Duschhandtuch (sonst 3€/Stück beim Gastgeber dazubuchen)","done":false},
+    {"text":"Saunahandtuch","done":false},
     {"text":"Schlafanzug & Kuscheliges","done":false},
     {"text":"Zahnbürste & Kulturbeutel","done":false},
     {"text":"Ohrstöpsel","done":false},
