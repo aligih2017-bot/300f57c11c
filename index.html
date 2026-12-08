@@ -81,15 +81,33 @@
 
   /* TEILNEHMER */
   .teilnehmer-box{max-width:640px;}
-  .name-form{display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;}
-  .name-form input{flex:1; min-width:180px; padding:13px 16px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.95rem;}
-  .name-form input::placeholder{color:var(--muted);}
   .btn{padding:13px 24px; border-radius:999px; border:none; background:var(--terracotta); color:var(--offwhite); font-weight:700; font-family:'Montserrat',sans-serif; font-size:0.9rem; cursor:pointer; transition:background .2s, transform .15s;}
   .btn:hover{background:var(--terracotta-dark);}
   .btn:active{transform:scale(0.97);}
-  .chip-row{display:flex; flex-wrap:wrap; gap:10px;}
-  .chip{background:rgba(189,135,67,0.16); border:1px solid rgba(189,135,67,0.45); color:var(--charcoal); padding:9px 18px; border-radius:999px; font-size:0.9rem; font-weight:500;}
   .empty-note{color:var(--muted); font-size:0.9rem;}
+
+  .figur-intro{font-size:0.92rem; color:var(--charcoal); margin:0 0 18px;}
+  .figur-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(86px,1fr)); gap:12px; margin-bottom:4px;}
+  .figur-card{background:var(--offwhite); border:2px solid var(--beige-line); border-radius:14px; padding:10px 6px 8px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; min-height:120px; cursor:pointer; transition:border-color .2s, transform .15s;}
+  .figur-card:hover:not(.taken){border-color:var(--caramel); transform:translateY(-2px);}
+  .figur-card.selected{border-color:var(--terracotta);}
+  .figur-card.taken{cursor:default; opacity:0.55;}
+  .figur-card-name{font-size:0.72rem; font-weight:600; color:var(--charcoal); text-align:center; word-break:break-word;}
+  .figur-pick-form{display:none; gap:14px; align-items:center; background:var(--offwhite); border:1.5px solid var(--terracotta); border-radius:14px; padding:14px; margin-top:16px;}
+  .figur-pick-preview{flex-shrink:0; width:52px;}
+  .figur-pick-fields{flex:1; display:flex; flex-direction:column; gap:10px; min-width:0;}
+  .figur-pick-fields input{padding:12px 16px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.95rem;}
+  .figur-pick-actions{display:flex; gap:10px;}
+  .btn-text{background:none; border:none; color:var(--muted); font-weight:600; cursor:pointer; padding:13px 6px; font-family:'Montserrat',sans-serif; font-size:0.85rem;}
+
+  .figur-tray-label{font-size:0.82rem; color:var(--muted); margin-bottom:10px;}
+  .figur-tray{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px dashed var(--beige-line);}
+  .figur-chip{display:flex; flex-direction:column; align-items:center; gap:4px; width:56px; cursor:grab; touch-action:none; user-select:none;}
+  .figur-chip.placed{opacity:0.5;}
+  .figur-chip-avatar{width:100%; height:44px; display:flex; align-items:flex-end; justify-content:center;}
+  .figur-chip-name{font-size:0.66rem; text-align:center; line-height:1.15; color:var(--charcoal); word-break:break-word;}
+  .figur-chip-note{font-size:0.58rem; color:var(--terracotta); text-align:center;}
+  .drag-ghost{position:fixed; z-index:9500; pointer-events:none; transform:translate(-50%,-50%); opacity:0.92; filter:drop-shadow(0 6px 10px rgba(0,0,0,0.3));}
 
   /* UNTERKUNFT */
   .gallery{display:grid; grid-template-columns:1.6fr 1fr; gap:10px; margin-bottom:34px;}
@@ -149,20 +167,27 @@
   .car-detail{max-height:0; overflow:hidden; opacity:0; transition:max-height .35s ease, opacity .3s ease, margin-top .35s ease; margin-top:0;}
   .car-detail.open{max-height:760px; opacity:1; margin-top:20px;}
   .car-detail.closing{opacity:0;}
-  .car-card{background:var(--offwhite); border:1px solid var(--beige-line); border-radius:16px; padding:18px; max-width:360px; margin:0 auto; display:flex; flex-direction:column; gap:12px;}
+  .car-card{background:var(--offwhite); border:1px solid var(--beige-line); border-radius:16px; padding:18px; max-width:360px; margin:0 auto; display:flex; flex-direction:column; gap:14px;}
   .car-close{align-self:flex-end; background:none; border:none; color:var(--terracotta); font-weight:700; font-size:0.78rem; cursor:pointer; padding:0;}
-  .car-card-top{display:flex; align-items:flex-start; gap:14px;}
-  .car-img{width:92px; height:auto; flex-shrink:0;}
-  .car-fahrer-box{flex:1; display:flex; flex-direction:column; gap:6px; min-width:0;}
-  .car-fahrer-label{font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--terracotta);}
-  .car-fahrer-input{width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid var(--caramel); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:700;}
-  .car-seats-badge{font-size:0.82rem; font-weight:700; color:var(--terracotta);}
+  .car-img-wrap{position:relative; width:68%; max-width:220px; margin:0 auto;}
+  .car-img{width:100%; height:auto; display:block;}
+  .seat-drop{position:absolute; transform:translate(-50%,-50%); width:26%; height:22%; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background .15s, outline-color .15s;}
+  .seat-drop-fahrer{width:34%; height:28%;}
+  .seat-drop.drag-over{background:rgba(193,96,62,0.22); outline:2px dashed var(--terracotta);}
+  .seat-drop .seat-figure{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));}
+  .car-seats-badge{font-size:0.82rem; font-weight:700; color:var(--terracotta); text-align:center;}
   .car-trip-fields{display:flex; flex-direction:column; gap:8px;}
   .car-field{padding:9px 12px; border-radius:10px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.82rem; width:100%;}
-  .car-seats-list{display:flex; flex-direction:column; gap:6px; border-top:1px dashed var(--beige-line); padding-top:10px;}
-  .seat-row{display:flex; align-items:center; gap:8px;}
+  .car-seats-list{display:flex; flex-direction:column; gap:2px; border-top:1px dashed var(--beige-line); padding-top:10px;}
+  .seat-row{display:flex; align-items:center; gap:8px; padding:7px 4px; border-radius:10px;}
+  .seat-row.seat-row-fahrer{background:rgba(193,96,62,0.08);}
+  .seat-row.drag-over{background:rgba(193,96,62,0.22); outline:2px dashed var(--terracotta);}
   .seat-label{font-size:0.76rem; color:var(--muted); width:98px; flex-shrink:0;}
-  .seat-input{flex:1; padding:7px 10px; border-radius:8px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.82rem; width:100%; min-width:0;}
+  .seat-row-fahrer .seat-label{color:var(--terracotta); font-weight:700; font-size:0.85rem;}
+  .seat-value{flex:1; font-size:0.85rem; color:var(--charcoal); min-width:0; word-break:break-word;}
+  .seat-row-fahrer .seat-value{font-size:1rem; font-weight:700;}
+  .seat-value-empty{color:var(--muted); font-style:italic; font-weight:400 !important;}
+  .seat-clear{background:none; border:none; color:var(--terracotta); cursor:pointer; font-size:0.9rem; padding:4px; flex-shrink:0;}
 
   footer{padding:40px 0 60px; text-align:center; font-size:0.8rem; color:var(--muted); background:var(--forest); }
   footer{color:var(--offwhite);}
@@ -232,10 +257,10 @@
   <div class="nav-inner">
     <a href="#programm">Programm</a>
     <a href="#teilnehmer">Teilnehmer</a>
+    <a href="#anfahrt">Anfahrt</a>
     <a href="#unterkunft">Unterkunft</a>
     <a href="#packliste">Packliste</a>
     <a href="#aktivitaeten">Aktivitäten</a>
-    <a href="#anfahrt">Anfahrt</a>
   </div>
 </nav>
 
@@ -280,12 +305,52 @@
     <span class="kicker">Wer ist dabei</span>
     <h2 class="sec-title">Teilnehmer</h2>
     <div class="teilnehmer-box info-card">
-      <div class="name-form">
-        <input type="text" id="nameInput" placeholder="Dein Name" maxlength="30">
-        <button class="btn" id="nameBtn">Ich bin dabei!</button>
+      <p class="figur-intro">Klick auf eine freie Figur und trag dich ein!</p>
+      <div class="figur-grid" id="figurGrid"></div>
+      <div class="figur-pick-form" id="figurPickForm">
+        <div class="figur-pick-preview" id="figurPickPreview"></div>
+        <div class="figur-pick-fields">
+          <input type="text" id="nameInput" placeholder="Dein Name" maxlength="30">
+          <div class="figur-pick-actions">
+            <button class="btn" id="nameBtn" type="button">Bestätigen</button>
+            <button class="btn-text" id="figurCancelBtn" type="button">Abbrechen</button>
+          </div>
+        </div>
       </div>
-      <div class="chip-row" id="teilnehmerList"></div>
       <div class="status-msg" id="teilnehmerStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section id="anfahrt">
+  <div class="wrap">
+    <span class="kicker">Wie wir hinkommen</span>
+    <h2 class="sec-title">Anfahrt</h2>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps?q=Oberaudorf,+Bayern&output=embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="anfahrt-grid">
+      <div>
+        <h3>Adresse</h3>
+        <p>Oberaudorf, Oberbayern. Die genaue Hausadresse teilt Airbnb erst nach Buchungsbestätigung mit – kommt dann per Nachricht.</p>
+      </div>
+      <div>
+        <h3>Zeiten</h3>
+        <p>Check-in ab 15:00 Uhr laut Gastgeber, wir treffen uns als Gruppe ab 16:00 Uhr. Abfahrt spätestens Sonntag 10:00 Uhr.</p>
+      </div>
+    </div>
+
+    <div class="host-note info-card" style="margin-top:24px;">
+      <b style="display:block; margin-bottom:8px; color:var(--charcoal);">So findet ihr hin (Gastgeber-Hinweis)</b>
+      Wir sind das letzte Haus links in einer Sackgasse. Bitte zunächst am Haus vorbeifahren: unten links ist eine große neue Garage mit zwei roten Toren. Im Hofbereich entlang des kompletten Zauns darf geparkt werden (Platz für 4–5 Autos) – bitte die Tore freihalten. Der obere Hofbereich ist privat, dort bitte nicht parken. Von der Garage führt eine kleine Treppe hinauf zum Bauernhaus, die Eingangstür ist grün.
+    </div>
+
+    <div class="fahrgemeinschaft-block" style="margin-top:50px;">
+      <div class="fg-heading">Fahrgemeinschaften</div>
+      <p class="fg-intro">Du bist Fahrer*in – such dir ein Auto aus!</p>
+      <div class="car-lot" id="carLot"></div>
+      <div class="car-detail" id="carDetail"></div>
+      <div class="status-msg" id="carStatus"></div>
     </div>
   </div>
 </section>
@@ -394,39 +459,6 @@
   </div>
 </section>
 
-<section id="anfahrt">
-  <div class="wrap">
-    <span class="kicker">Wie wir hinkommen</span>
-    <h2 class="sec-title">Anfahrt</h2>
-    <div class="map-wrap">
-      <iframe src="https://www.google.com/maps?q=Oberaudorf,+Bayern&output=embed" loading="lazy" allowfullscreen></iframe>
-    </div>
-    <div class="anfahrt-grid">
-      <div>
-        <h3>Adresse</h3>
-        <p>Oberaudorf, Oberbayern. Die genaue Hausadresse teilt Airbnb erst nach Buchungsbestätigung mit – kommt dann per Nachricht.</p>
-      </div>
-      <div>
-        <h3>Zeiten</h3>
-        <p>Check-in ab 15:00 Uhr laut Gastgeber, wir treffen uns als Gruppe ab 16:00 Uhr. Abfahrt spätestens Sonntag 10:00 Uhr.</p>
-      </div>
-    </div>
-
-    <div class="host-note info-card" style="margin-top:24px;">
-      <b style="display:block; margin-bottom:8px; color:var(--charcoal);">So findet ihr hin (Gastgeber-Hinweis)</b>
-      Wir sind das letzte Haus links in einer Sackgasse. Bitte zunächst am Haus vorbeifahren: unten links ist eine große neue Garage mit zwei roten Toren. Im Hofbereich entlang des kompletten Zauns darf geparkt werden (Platz für 4–5 Autos) – bitte die Tore freihalten. Der obere Hofbereich ist privat, dort bitte nicht parken. Von der Garage führt eine kleine Treppe hinauf zum Bauernhaus, die Eingangstür ist grün.
-    </div>
-
-    <div class="fahrgemeinschaft-block" style="margin-top:50px;">
-      <div class="fg-heading">Fahrgemeinschaften</div>
-      <p class="fg-intro">Du bist Fahrer*in – such dir ein Auto aus!</p>
-      <div class="car-lot" id="carLot"></div>
-      <div class="car-detail" id="carDetail"></div>
-      <div class="status-msg" id="carStatus"></div>
-    </div>
-  </div>
-</section>
-
 <footer>Hüttenwochenende Oberaudorf · 11.–13. Dezember 2026</footer>
 
 <script>
@@ -507,6 +539,25 @@ const LOT_LEFT = { gruen:'10.7%', rot:'23.9%', blau:'37.0%', gelb:'50.0%', weiss
 const SEAT_KEYS = ['fahrer','beifahrer','fondLinks','fondRechts'];
 const SEAT_LABELS = { fahrer:'Fahrer:in', beifahrer:'Beifahrer:in', fondLinks:'Fond links', fondRechts:'Fond rechts' };
 
+/* Figuren zur Auswahl - Dateien unter bilder/figuren/ */
+const AVATARS = [
+  'f01-cap-kopfhoerer.png','f02-muskel.png','f03-gitarre.png','f04-hoodie-boss.png','f05-angler.png','f06-lederjacke.png','f07-anzug.png',
+  'f08-buecherwurm.png','f09-laeuferin.png','f10-hundefreundin.png','f11-reisende.png','f12-cheerleaderin.png','f13-snowboarderin.png','f14-sonnenbrille.png'
+];
+
+/* Sitzplatz-Positionen (% von Breite/Hoehe) je Auto-Bild, pixelgenau aus den PNGs vermessen */
+const SEAT_POS = {
+  gruen:   { fahrer:[32.8,51.4], beifahrer:[68.1,51.2], fondLinks:[36.0,70.8], fondRechts:[64.1,70.8] },
+  rot:     { fahrer:[31.8,50.8], beifahrer:[68.3,50.8], fondLinks:[35.5,70.7], fondRechts:[64.2,70.7] },
+  blau:    { fahrer:[32.4,53.1], beifahrer:[68.5,53.4], fondLinks:[35.7,72.6], fondRechts:[64.5,72.7] },
+  gelb:    { fahrer:[29.9,50.8], beifahrer:[69.4,50.8], fondLinks:[34.2,74.1], fondRechts:[64.8,74.4] },
+  weiss:   { fahrer:[26.9,44.6], beifahrer:[70.6,44.5], fondLinks:[29.3,75.9], fondRechts:[69.0,75.4] },
+  schwarz: { fahrer:[30.5,50.1], beifahrer:[67.1,50.0], fondLinks:[34.7,69.7], fondRechts:[63.9,69.7] },
+  orange:  { fahrer:[30.3,49.8], beifahrer:[67.1,50.0], fondLinks:[34.6,70.6], fondRechts:[63.5,70.6] }
+};
+
+let pendingAvatar = null;
+
 function emptyCar(id){
   return { id, von:'', hin:'', rueck:'', sitze:{ fahrer:'', beifahrer:'', fondLinks:'', fondRechts:'' } };
 }
@@ -533,7 +584,12 @@ let ghState = { sha: null, data: null, connected: false };
 
 function sanitizeData(data){
   const safe = data && typeof data === 'object' ? data : {};
-  const teilnehmer = Array.isArray(safe.teilnehmer) ? safe.teilnehmer.filter(n => typeof n === 'string').slice(0,200) : [];
+  const rawTeilnehmer = Array.isArray(safe.teilnehmer) ? safe.teilnehmer : [];
+  const teilnehmer = rawTeilnehmer.map(t => {
+    if(typeof t === 'string') return { name: t.slice(0,30), avatar: AVATARS[0] || null };
+    if(t && typeof t.name === 'string') return { name: t.name.slice(0,30), avatar: AVATARS.includes(t.avatar) ? t.avatar : (AVATARS[0] || null) };
+    return null;
+  }).filter(Boolean).slice(0,200);
   const packliste = Array.isArray(safe.packliste) ? safe.packliste
     .filter(it => it && typeof it.text === 'string')
     .map(it => ({ text: it.text.slice(0,80), done: !!it.done })) : [];
@@ -609,13 +665,51 @@ async function ghSave(message){
   }
 }
 
+function avatarImg(avatar, maxHeight){
+  if(!avatar) return '';
+  return `<img src="bilder/figuren/${escapeHtml(avatar)}" alt="" style="max-height:${maxHeight}px; max-width:100%; width:auto; height:auto; object-fit:contain; display:block; margin:0 auto;">`;
+}
+
 function renderTeilnehmer(){
-  const list = document.getElementById('teilnehmerList');
-  const names = ghState.data.teilnehmer || [];
-  list.innerHTML = names.length
-    ? names.map(n => `<span class="chip">${escapeHtml(n)}</span>`).join('')
-    : '';
-  document.getElementById('teilnehmerStatus').textContent = names.length ? '' : 'Noch niemand eingetragen – sei der/die Erste!';
+  renderFigurGrid();
+  const count = (ghState.data.teilnehmer||[]).length;
+  document.getElementById('teilnehmerStatus').textContent = count ? '' : 'Noch niemand eingetragen – klick auf deine Figur!';
+}
+
+function renderFigurGrid(){
+  const grid = document.getElementById('figurGrid');
+  if(!grid) return;
+  const people = ghState.data.teilnehmer || [];
+  const taken = {};
+  people.forEach(t => { taken[t.avatar] = t.name; });
+  grid.innerHTML = AVATARS.map(a => {
+    const name = taken[a];
+    return `
+    <div class="figur-card ${name?'taken':''} ${a===pendingAvatar?'selected':''}" data-avatar="${escapeHtml(a)}">
+      ${avatarImg(a,72)}
+      ${name ? `<span class="figur-card-name">${escapeHtml(name)}</span>` : ''}
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.figur-card:not(.taken)').forEach(card => {
+    card.addEventListener('click', () => selectFigur(card.dataset.avatar));
+  });
+}
+
+function selectFigur(avatar){
+  pendingAvatar = avatar;
+  renderFigurGrid();
+  const form = document.getElementById('figurPickForm');
+  form.style.display = 'flex';
+  document.getElementById('figurPickPreview').innerHTML = avatarImg(avatar,64);
+  const input = document.getElementById('nameInput');
+  input.value = '';
+  input.focus();
+}
+
+function cancelFigurPick(){
+  pendingAvatar = null;
+  document.getElementById('figurPickForm').style.display = 'none';
+  renderFigurGrid();
 }
 
 function renderPackliste(){
@@ -662,24 +756,59 @@ function renderCars(){
 
   const belegt = SEAT_KEYS.filter(k => (car.sitze[k]||'').trim()).length;
   const frei = SEAT_KEYS.length - belegt;
-  const otherSeats = SEAT_KEYS.filter(k => k !== 'fahrer');
-  const seatRows = otherSeats.map(k => `
-    <div class="seat-row">
+  const people = ghState.data.teilnehmer || [];
+
+  function seatOf(name){
+    for(const c of cars){
+      for(const k of SEAT_KEYS){
+        if(c.sitze[k] === name) return { carId:c.id, seat:k };
+      }
+    }
+    return null;
+  }
+
+  const trayHtml = people.map(p => {
+    const loc = seatOf(p.name);
+    let note = '';
+    if(loc) note = loc.carId === car.id ? escapeHtml(SEAT_LABELS[loc.seat]) : ('in Auto ' + escapeHtml(loc.carId));
+    return `
+      <div class="figur-chip ${loc?'placed':''}" data-name="${escapeHtml(p.name)}">
+        <div class="figur-chip-avatar">${avatarImg(p.avatar,44)}</div>
+        <span class="figur-chip-name">${escapeHtml(p.name)}</span>
+        ${note ? `<span class="figur-chip-note">${note}</span>` : ''}
+      </div>`;
+  }).join('');
+
+  const pos = SEAT_POS[car.id] || SEAT_POS.gruen;
+  const seatDrops = SEAT_KEYS.map(k => {
+    const name = (car.sitze[k]||'').trim();
+    const person = name ? people.find(t => t.name === name) : null;
+    const [x,y] = pos[k];
+    const content = person ? `<img class="seat-figure" src="bilder/figuren/${escapeHtml(person.avatar)}" alt="">` : '';
+    return `<div class="seat-drop ${k==='fahrer'?'seat-drop-fahrer':''}" data-car-id="${escapeHtml(car.id)}" data-seat="${k}" style="left:${x}%; top:${y}%;" title="${escapeHtml(SEAT_LABELS[k])}">${content}</div>`;
+  }).join('');
+
+  const seatRows = SEAT_KEYS.map(k => {
+    const name = (car.sitze[k]||'').trim();
+    const isFahrer = k === 'fahrer';
+    return `
+    <div class="seat-row ${isFahrer?'seat-row-fahrer':''}" data-car-id="${escapeHtml(car.id)}" data-seat="${k}">
       <span class="seat-label">${escapeHtml(SEAT_LABELS[k])}</span>
-      <input type="text" class="seat-input" data-car-id="${escapeHtml(car.id)}" data-seat="${k}" maxlength="30" placeholder="Name" value="${escapeHtml(car.sitze[k]||'')}">
-    </div>
-  `).join('');
+      <span class="seat-value ${name?'':'seat-value-empty'}">${name ? escapeHtml(name) : '– frei –'}</span>
+      ${name ? `<button type="button" class="seat-clear" data-car-id="${escapeHtml(car.id)}" data-seat="${k}" title="Platz freimachen">✕</button>` : ''}
+    </div>`;
+  }).join('');
+
   detail.innerHTML = `
     <div class="car-card">
       <button class="car-close" type="button" id="carCloseBtn">Zurückparken ✕</button>
-      <div class="car-card-top">
+      <div class="figur-tray-label">Mitfahrer*innen auf einen Sitzplatz ziehen:</div>
+      <div class="figur-tray" id="figurTray">${trayHtml || '<span class="empty-note">Noch niemand bei Teilnehmer eingetragen.</span>'}</div>
+      <div class="car-img-wrap">
         <img src="bilder/autos/auto-${car.id}.png" alt="Auto" class="car-img">
-        <div class="car-fahrer-box">
-          <span class="car-fahrer-label">Fahrer*in</span>
-          <input type="text" class="seat-input car-fahrer-input" data-car-id="${escapeHtml(car.id)}" data-seat="fahrer" maxlength="30" placeholder="Name" value="${escapeHtml(car.sitze.fahrer||'')}">
-          <div class="car-seats-badge" id="seats-badge-${escapeHtml(car.id)}">${frei} / ${SEAT_KEYS.length} Plätze frei</div>
-        </div>
+        ${seatDrops}
       </div>
+      <div class="car-seats-badge" id="seats-badge-${escapeHtml(car.id)}">${frei} / ${SEAT_KEYS.length} Plätze frei</div>
       <div class="car-trip-fields">
         <input type="text" class="car-field" data-car-id="${escapeHtml(car.id)}" data-trip="von" maxlength="60" placeholder="Abfahrtsort" value="${escapeHtml(car.von||'')}">
         <input type="text" class="car-field" data-car-id="${escapeHtml(car.id)}" data-trip="hin" maxlength="40" placeholder="Hinfahrt, z. B. Fr 16:00" value="${escapeHtml(car.hin||'')}">
@@ -693,10 +822,88 @@ function renderCars(){
   detail.querySelectorAll('.car-field').forEach(inp => {
     inp.addEventListener('change', () => updateCarTrip(inp.dataset.carId, inp.dataset.trip, inp.value));
   });
-  detail.querySelectorAll('.seat-input').forEach(inp => {
-    inp.addEventListener('change', () => updateCarSeat(inp.dataset.carId, inp.dataset.seat, inp.value));
+  detail.querySelectorAll('.figur-chip').forEach(chip => {
+    const person = people.find(p => p.name === chip.dataset.name);
+    if(person) makeDraggable(chip, person);
+  });
+  detail.querySelectorAll('.seat-clear').forEach(btn => {
+    btn.addEventListener('click', () => clearSeat(btn.dataset.carId, btn.dataset.seat));
   });
   document.getElementById('carCloseBtn').addEventListener('click', () => selectCar(car.id));
+}
+
+function dropZonesAt(clientX, clientY){
+  const el = document.elementFromPoint(clientX, clientY);
+  if(!el) return [];
+  const zones = [];
+  const seatDrop = el.closest('.seat-drop');
+  if(seatDrop) zones.push(seatDrop);
+  const seatRow = el.closest('.seat-row');
+  if(seatRow) zones.push(seatRow);
+  return zones;
+}
+
+function makeDraggable(el, person){
+  el.addEventListener('pointerdown', (e) => {
+    if(e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    startDrag(person, e.clientX, e.clientY);
+  });
+}
+
+function startDrag(person, startX, startY){
+  const ghost = document.createElement('div');
+  ghost.className = 'drag-ghost';
+  ghost.innerHTML = avatarImg(person.avatar, 50);
+  document.body.appendChild(ghost);
+  ghost.style.left = startX + 'px';
+  ghost.style.top = startY + 'px';
+
+  function clearHighlights(){
+    document.querySelectorAll('.seat-drop.drag-over, .seat-row.drag-over').forEach(z => z.classList.remove('drag-over'));
+  }
+
+  function onMove(ev){
+    ghost.style.left = ev.clientX + 'px';
+    ghost.style.top = ev.clientY + 'px';
+    clearHighlights();
+    dropZonesAt(ev.clientX, ev.clientY).forEach(z => z.classList.add('drag-over'));
+  }
+  function onUp(ev){
+    document.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerup', onUp);
+    const zones = dropZonesAt(ev.clientX, ev.clientY);
+    clearHighlights();
+    ghost.remove();
+    const target = zones[0];
+    if(target){
+      assignSeat(target.dataset.carId, target.dataset.seat, person.name);
+    }
+  }
+  document.addEventListener('pointermove', onMove);
+  document.addEventListener('pointerup', onUp, {once:true});
+}
+
+async function assignSeat(carId, seatKey, personName){
+  const cars = ghState.data.fahrgemeinschaften || [];
+  cars.forEach(c => { SEAT_KEYS.forEach(k => { if(c.sitze[k] === personName) c.sitze[k] = ''; }); });
+  const car = cars.find(c => c.id === carId);
+  if(!car) return;
+  car.sitze[seatKey] = personName;
+  renderCars();
+  const ok = await ghSave(`Fahrgemeinschaft ${carId}: ${seatKey} = ${personName}`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
+  if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
+}
+
+async function clearSeat(carId, seatKey){
+  const car = (ghState.data.fahrgemeinschaften||[]).find(c => c.id === carId);
+  if(!car) return;
+  car.sitze[seatKey] = '';
+  renderCars();
+  const ok = await ghSave(`Fahrgemeinschaft ${carId}: ${seatKey} geleert`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
+  if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
 function selectCar(carId){
@@ -730,20 +937,6 @@ async function updateCarTrip(carId, field, rawValue){
   if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
-async function updateCarSeat(carId, seatKey, rawValue){
-  const car = (ghState.data.fahrgemeinschaften||[]).find(c => c.id === carId);
-  if(!car) return;
-  const value = rawValue.trim().slice(0, 30);
-  if(car.sitze[seatKey] === value) return;
-  car.sitze[seatKey] = value;
-  const belegt = SEAT_KEYS.filter(k => (car.sitze[k]||'').trim()).length;
-  const badge = document.getElementById('seats-badge-' + carId);
-  if(badge) badge.textContent = `${SEAT_KEYS.length - belegt} / ${SEAT_KEYS.length} Plätze frei`;
-  const ok = await ghSave(`Fahrgemeinschaft ${carId}: ${seatKey} aktualisiert`);
-  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
-  if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
-}
-
 function escapeHtml(str){
   return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
@@ -751,16 +944,22 @@ function escapeHtml(str){
 async function addTeilnehmer(){
   const input = document.getElementById('nameInput');
   const name = input.value.trim();
-  if(!name) return;
-  if((ghState.data.teilnehmer||[]).some(n => n.toLowerCase() === name.toLowerCase())){
+  if(!name || !pendingAvatar) return;
+  if((ghState.data.teilnehmer||[]).some(t => t.name.toLowerCase() === name.toLowerCase())){
     document.getElementById('teilnehmerStatus').textContent = 'Steht schon auf der Liste.';
     return;
   }
-  ghState.data.teilnehmer = [...(ghState.data.teilnehmer||[]), name];
+  if((ghState.data.teilnehmer||[]).some(t => t.avatar === pendingAvatar)){
+    document.getElementById('teilnehmerStatus').textContent = 'Diese Figur ist gerade eben vergeben worden – wähl eine andere.';
+    cancelFigurPick();
+    return;
+  }
+  ghState.data.teilnehmer = [...(ghState.data.teilnehmer||[]), { name, avatar: pendingAvatar }];
+  cancelFigurPick();
   renderTeilnehmer();
-  input.value = '';
+  renderCars();
   const ok = await ghSave(`Teilnehmer: ${name} hinzugefügt`);
-  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); }
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
   if(ok === true) document.getElementById('teilnehmerStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
@@ -786,6 +985,7 @@ async function addPackItem(){
 
 document.getElementById('nameBtn').addEventListener('click', addTeilnehmer);
 document.getElementById('nameInput').addEventListener('keydown', e => { if(e.key==='Enter') addTeilnehmer(); });
+document.getElementById('figurCancelBtn').addEventListener('click', cancelFigurPick);
 document.getElementById('packBtn').addEventListener('click', addPackItem);
 document.getElementById('packInput').addEventListener('keydown', e => { if(e.key==='Enter') addPackItem(); });
 
