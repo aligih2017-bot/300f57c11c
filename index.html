@@ -67,14 +67,16 @@
   .kicker{font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--caramel); margin-bottom:8px; display:block;}
   .sec-title{font-size:clamp(2.1rem, 5vw, 3.2rem); text-transform:uppercase; margin-bottom:34px; color:var(--charcoal);}
 
+  /* ZWEISPALTIGES LAYOUT (wiederverwendet: Willkommen, Packliste/Mitbringen) */
+  .two-col-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  .two-col-grid > div > .kicker{display:block; margin-bottom:14px;}
+  @media (max-width:800px){
+    .two-col-grid{grid-template-columns:1fr; gap:32px;}
+  }
+
   /* WILLKOMMEN */
-  .welcome-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
-  .welcome-col .kicker{display:block; margin-bottom:14px;}
   .welcome-text{font-size:1.1rem; line-height:1.75; color:var(--charcoal);}
   .welcome-text + .welcome-text{margin-top:16px;}
-  @media (max-width:800px){
-    .welcome-grid{grid-template-columns:1fr; gap:32px;}
-  }
 
   /* PROGRAMM TIMELINE */
   .timeline{position:relative; padding-left:30px; border-left:2px solid var(--caramel); max-width:640px;}
@@ -174,12 +176,12 @@
   .parking-spot:not(.empty):hover .car-mini{transform:translateY(-3%);}
   .car-mini.driving-out{transform:translateY(220%); opacity:0;}
   .car-detail{max-height:0; overflow:hidden; opacity:0; transition:max-height .35s ease, opacity .3s ease, margin-top .35s ease; margin-top:0;}
-  .car-detail.open{max-height:760px; opacity:1; margin-top:20px;}
+  .car-detail.open{max-height:1400px; opacity:1; margin-top:20px;}
   .car-detail.closing{opacity:0;}
   .car-card{background:var(--offwhite); border:1px solid var(--beige-line); border-radius:16px; padding:18px; max-width:360px; margin:0 auto; display:flex; flex-direction:column; gap:14px;}
   .car-close{align-self:flex-end; background:none; border:none; color:var(--terracotta); font-weight:700; font-size:0.78rem; cursor:pointer; padding:0;}
-  .car-img-wrap{position:relative; width:68%; max-width:220px; margin:0 auto;}
-  .car-img{width:100%; height:auto; display:block;}
+  .car-img-wrap{position:relative; width:fit-content; max-width:100%; margin:0 auto;}
+  .car-img{display:block; width:auto; height:auto; max-width:180px; max-height:240px;}
   .seat-drop{position:absolute; transform:translate(-50%,-50%); width:26%; height:22%; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background .15s, outline-color .15s;}
   .seat-drop-fahrer{width:34%; height:28%;}
   .seat-drop.drag-over{background:rgba(193,96,62,0.22); outline:2px dashed var(--terracotta);}
@@ -289,12 +291,12 @@
 
 <section id="willkommen" style="padding-bottom:40px;">
   <div class="wrap">
-    <div class="welcome-grid">
-      <div class="welcome-col">
+    <div class="two-col-grid">
+      <div>
         <span class="kicker">Bevor es losgeht</span>
         <p class="welcome-text">Hey Peeps, ich freu mich richtig, dass ihr alle dabei seid. Für mich ist das hier kein Party-Wochenende, sondern eher ein Weekend Getaway mit guten Freunden. Keine große Nummer, einfach eine gute Zeit zusammen: leckeres Essen, lange Gespräche, dazu ein bisschen Wino und Pivo. Quality Time halt. Der Ablauf ist nur eine grobe Richtung, nichts davon ist in Stein gemeißelt. Wir schauen einfach, wonach uns ist und wie die Stimmung gerade so ist. Hauptsache entspannt, ohne Stress.</p>
       </div>
-      <div class="welcome-col">
+      <div>
         <span class="kicker">Kosten & Verpflegung</span>
         <p class="welcome-text">Ich übernehme einen Teil der Kosten für die Unterkunft und lade euch am Samstagabend zum Raclette ein. Dieses Essen geht vollständig auf mich.</p>
         <p class="welcome-text">Die restlichen Einkäufe hätte ich auf alle Teilnehmer*innen aufgeteilt.</p>
@@ -436,15 +438,31 @@
 
 <section id="packliste">
   <div class="wrap">
-    <span class="kicker">Nicht vergessen</span>
-    <h2 class="sec-title">Packliste</h2>
-    <div class="pack-box info-card">
-      <ul class="pack-list" id="packList"></ul>
-      <div class="pack-add">
-        <input type="text" id="packInput" placeholder="Eigenen Punkt hinzufügen" maxlength="40">
-        <button class="btn" id="packBtn">+</button>
+    <div class="two-col-grid">
+      <div>
+        <span class="kicker">Nicht vergessen</span>
+        <h2 class="sec-title">Packliste</h2>
+        <div class="pack-box info-card">
+          <ul class="pack-list" id="packList"></ul>
+          <div class="pack-add">
+            <input type="text" id="packInput" placeholder="Eigenen Punkt hinzufügen" maxlength="40">
+            <button class="btn" id="packBtn">+</button>
+          </div>
+          <div class="status-msg" id="packStatus"></div>
+        </div>
       </div>
-      <div class="status-msg" id="packStatus"></div>
+      <div>
+        <span class="kicker">Gemeinsam ausgestattet</span>
+        <h2 class="sec-title">Ich bringe mit</h2>
+        <div class="pack-box info-card">
+          <ul class="pack-list" id="mitbringenList"></ul>
+          <div class="pack-add">
+            <input type="text" id="mitbringenInput" placeholder="z. B. Kartenspiel, Flasche Wein, Bluetooth-Box..." maxlength="60">
+            <button class="btn" id="mitbringenBtn">+</button>
+          </div>
+          <div class="status-msg" id="mitbringenStatus"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -611,7 +629,8 @@ const DEFAULT_DATA = {
     {text:'Ladekabel', done:false},
     {text:'Getränke & Snacks zum Teilen', done:false},
     {text:'Karten- oder Brettspiel', done:false}
-  ]
+  ],
+  mitbringen: []
 };
 
 let ghState = { sha: null, data: null, connected: false };
@@ -627,6 +646,9 @@ function sanitizeData(data){
   const packliste = Array.isArray(safe.packliste) ? safe.packliste
     .filter(it => it && typeof it.text === 'string')
     .map(it => ({ text: it.text.slice(0,80), done: !!it.done })) : [];
+  const mitbringen = Array.isArray(safe.mitbringen) ? safe.mitbringen
+    .filter(it => typeof it === 'string')
+    .map(it => it.slice(0,60)).slice(0,300) : [];
   const rawCars = Array.isArray(safe.fahrgemeinschaften) ? safe.fahrgemeinschaften : [];
   const fahrgemeinschaften = CAR_COLORS.map(id => {
     const match = rawCars.find(c => c && c.id === id) || {};
@@ -641,7 +663,7 @@ function sanitizeData(data){
       sitze
     };
   });
-  return { teilnehmer, packliste, fahrgemeinschaften };
+  return { teilnehmer, packliste, mitbringen, fahrgemeinschaften };
 }
 
 async function ghLoad(){
@@ -757,6 +779,20 @@ function renderPackliste(){
   `).join('');
   list.querySelectorAll('input[type=checkbox]').forEach(cb => {
     cb.addEventListener('change', () => togglePack(parseInt(cb.dataset.idx,10)));
+  });
+}
+
+function renderMitbringen(){
+  const list = document.getElementById('mitbringenList');
+  const items = ghState.data.mitbringen || [];
+  list.innerHTML = items.length ? items.map((text, i) => `
+    <li class="pack-item">
+      <label style="flex:1;">${escapeHtml(text)}</label>
+      <button type="button" class="seat-clear" data-idx="${i}" title="Eintrag entfernen">✕</button>
+    </li>
+  `).join('') : '<li class="pack-item" style="color:var(--muted); font-style:italic; border-bottom:none;">Noch nichts eingetragen.</li>';
+  list.querySelectorAll('.seat-clear').forEach(btn => {
+    btn.addEventListener('click', () => removeMitbringen(parseInt(btn.dataset.idx,10)));
   });
 }
 
@@ -926,7 +962,7 @@ async function assignSeat(carId, seatKey, personName){
   car.sitze[seatKey] = personName;
   renderCars();
   const ok = await ghSave(`Fahrgemeinschaft ${carId}: ${seatKey} = ${personName}`);
-  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderMitbringen(); renderCars(); }
   if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
@@ -936,7 +972,7 @@ async function clearSeat(carId, seatKey){
   car.sitze[seatKey] = '';
   renderCars();
   const ok = await ghSave(`Fahrgemeinschaft ${carId}: ${seatKey} geleert`);
-  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderMitbringen(); renderCars(); }
   if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
@@ -967,7 +1003,7 @@ async function updateCarTrip(carId, field, rawValue){
   if(car[field] === value) return;
   car[field] = value;
   const ok = await ghSave(`Fahrgemeinschaft ${carId}: ${field} aktualisiert`);
-  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderMitbringen(); renderCars(); }
   if(ok === true) document.getElementById('carStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
@@ -993,7 +1029,7 @@ async function addTeilnehmer(){
   renderTeilnehmer();
   renderCars();
   const ok = await ghSave(`Teilnehmer: ${name} hinzugefügt`);
-  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderCars(); }
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderMitbringen(); renderCars(); }
   if(ok === true) document.getElementById('teilnehmerStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
@@ -1013,8 +1049,28 @@ async function addPackItem(){
   renderPackliste();
   input.value = '';
   const ok = await ghSave(`Packliste: ${text} hinzugefügt`);
-  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); }
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderMitbringen(); }
   if(ok === true) document.getElementById('packStatus').textContent = 'Gespeichert für alle sichtbar.';
+}
+
+async function addMitbringenItem(){
+  const input = document.getElementById('mitbringenInput');
+  const text = input.value.trim();
+  if(!text) return;
+  ghState.data.mitbringen = [...(ghState.data.mitbringen||[]), text];
+  renderMitbringen();
+  input.value = '';
+  const ok = await ghSave(`Mitbringen: ${text} hinzugefügt`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderMitbringen(); }
+  if(ok === true) document.getElementById('mitbringenStatus').textContent = 'Gespeichert für alle sichtbar.';
+}
+
+async function removeMitbringen(i){
+  ghState.data.mitbringen.splice(i,1);
+  renderMitbringen();
+  const ok = await ghSave(`Mitbringen-Eintrag entfernt`);
+  if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderMitbringen(); }
+  if(ok === true) document.getElementById('mitbringenStatus').textContent = 'Gespeichert für alle sichtbar.';
 }
 
 document.getElementById('nameBtn').addEventListener('click', addTeilnehmer);
@@ -1022,11 +1078,14 @@ document.getElementById('nameInput').addEventListener('keydown', e => { if(e.key
 document.getElementById('figurCancelBtn').addEventListener('click', cancelFigurPick);
 document.getElementById('packBtn').addEventListener('click', addPackItem);
 document.getElementById('packInput').addEventListener('keydown', e => { if(e.key==='Enter') addPackItem(); });
+document.getElementById('mitbringenBtn').addEventListener('click', addMitbringenItem);
+document.getElementById('mitbringenInput').addEventListener('keydown', e => { if(e.key==='Enter') addMitbringenItem(); });
 
 (async function init(){
   await ghLoad();
   renderTeilnehmer();
   renderPackliste();
+  renderMitbringen();
   renderCars();
 })();
 </script>
