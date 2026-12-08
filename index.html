@@ -68,7 +68,13 @@
   .sec-title{font-size:clamp(2.1rem, 5vw, 3.2rem); text-transform:uppercase; margin-bottom:34px; color:var(--charcoal);}
 
   /* WILLKOMMEN */
-  .welcome-text{max-width:640px; font-size:1.1rem; line-height:1.75; color:var(--charcoal);}
+  .welcome-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  .welcome-col .kicker{display:block; margin-bottom:14px;}
+  .welcome-text{font-size:1.1rem; line-height:1.75; color:var(--charcoal);}
+  .welcome-text + .welcome-text{margin-top:16px;}
+  @media (max-width:800px){
+    .welcome-grid{grid-template-columns:1fr; gap:32px;}
+  }
 
   /* PROGRAMM TIMELINE */
   .timeline{position:relative; padding-left:30px; border-left:2px solid var(--caramel); max-width:640px;}
@@ -283,13 +289,19 @@
 
 <section id="willkommen" style="padding-bottom:40px;">
   <div class="wrap">
-    <span class="kicker">Bevor es losgeht</span>
-    <p class="welcome-text">Hey Peeps, ich freu mich richtig, dass ihr alle dabei seid. Für mich ist das hier kein Party-Wochenende, sondern eher ein Weekend Getaway mit guten Freunden. Keine große Nummer, einfach eine gute Zeit zusammen: leckeres Essen, lange Gespräche, dazu ein bisschen Wino und Pivo. Quality Time halt. Der Ablauf ist nur eine grobe Richtung, nichts davon ist in Stein gemeißelt. Wir schauen einfach, wonach uns ist und wie die Stimmung gerade so ist. Hauptsache entspannt, ohne Stress.</p>
-    <span class="kicker" style="margin-top:28px; display:block;">Kosten & Verpflegung</span>
-    <p class="welcome-text">Ich übernehme einen Teil der Kosten für die Unterkunft und lade euch am Samstagabend zum Raclette ein. Dieses Essen geht vollständig auf mich.</p>
-    <p class="welcome-text">Die restlichen Einkäufe hätte ich auf alle Teilnehmer*innen aufgeteilt.</p>
-    <p class="welcome-text">Solltet ihr besondere Wünsche oder individuelle Ernährungsbedürfnisse haben (z.&nbsp;B. einen erhöhten Fleischbedarf, vegane Alternativen oder exotische Obstsorten), bringt euch die entsprechenden Lebensmittel bitte selbst mit.</p>
-    <p class="welcome-text">Für eine Grundausstattung an Getränken wird gesorgt sein. Es wäre dennoch schön, wenn jeder zusätzlich die eine oder andere Flasche mitbringen könnte, damit wir gemeinsam gut versorgt sind.</p>
+    <div class="welcome-grid">
+      <div class="welcome-col">
+        <span class="kicker">Bevor es losgeht</span>
+        <p class="welcome-text">Hey Peeps, ich freu mich richtig, dass ihr alle dabei seid. Für mich ist das hier kein Party-Wochenende, sondern eher ein Weekend Getaway mit guten Freunden. Keine große Nummer, einfach eine gute Zeit zusammen: leckeres Essen, lange Gespräche, dazu ein bisschen Wino und Pivo. Quality Time halt. Der Ablauf ist nur eine grobe Richtung, nichts davon ist in Stein gemeißelt. Wir schauen einfach, wonach uns ist und wie die Stimmung gerade so ist. Hauptsache entspannt, ohne Stress.</p>
+      </div>
+      <div class="welcome-col">
+        <span class="kicker">Kosten & Verpflegung</span>
+        <p class="welcome-text">Ich übernehme einen Teil der Kosten für die Unterkunft und lade euch am Samstagabend zum Raclette ein. Dieses Essen geht vollständig auf mich.</p>
+        <p class="welcome-text">Die restlichen Einkäufe hätte ich auf alle Teilnehmer*innen aufgeteilt.</p>
+        <p class="welcome-text">Solltet ihr besondere Wünsche oder individuelle Ernährungsbedürfnisse haben (z.&nbsp;B. einen erhöhten Fleischbedarf, vegane Alternativen oder exotische Obstsorten), bringt euch die entsprechenden Lebensmittel bitte selbst mit.</p>
+        <p class="welcome-text">Für eine Grundausstattung an Getränken wird gesorgt sein. Es wäre dennoch schön, wenn jeder zusätzlich die eine oder andere Flasche mitbringen könnte, damit wir gemeinsam gut versorgt sind.</p>
+      </div>
+    </div>
   </div>
 </section>
 
