@@ -147,8 +147,11 @@
   .pack-item input[type=checkbox]{width:20px; height:20px; accent-color:var(--terracotta); cursor:pointer; flex-shrink:0;}
   .pack-item label{flex:1; font-size:0.98rem; cursor:pointer;}
   .pack-item.done label{text-decoration:line-through; opacity:0.5;}
-  .pack-add{display:flex; gap:10px;}
-  .pack-add input{flex:1; padding:13px 16px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif;}
+  .pack-add{display:flex; gap:10px; flex-wrap:wrap;}
+  .pack-add input{flex:1; min-width:140px; padding:13px 16px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif;}
+  .pack-add select{padding:13px 16px; border-radius:999px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.9rem; max-width:160px;}
+  .mitbringen-avatar{width:28px; flex-shrink:0; display:flex; align-items:flex-end;}
+  .mitbringen-name{color:var(--muted); font-size:0.85em;}
 
   /* RESTAURANTS/AKTIVITÄTEN */
   .card-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:22px;}
@@ -458,6 +461,7 @@
           <ul class="pack-list" id="mitbringenList"></ul>
           <div class="pack-add">
             <input type="text" id="mitbringenInput" placeholder="z. B. Kartenspiel, Flasche Wein, Bluetooth-Box..." maxlength="60">
+            <select id="mitbringenWho"></select>
             <button class="btn" id="mitbringenBtn">+</button>
           </div>
           <div class="status-msg" id="mitbringenStatus"></div>
@@ -646,9 +650,11 @@ function sanitizeData(data){
   const packliste = Array.isArray(safe.packliste) ? safe.packliste
     .filter(it => it && typeof it.text === 'string')
     .map(it => ({ text: it.text.slice(0,80), done: !!it.done })) : [];
-  const mitbringen = Array.isArray(safe.mitbringen) ? safe.mitbringen
-    .filter(it => typeof it === 'string')
-    .map(it => it.slice(0,60)).slice(0,300) : [];
+  const mitbringen = Array.isArray(safe.mitbringen) ? safe.mitbringen.map(it => {
+    if(typeof it === 'string') return { text: it.slice(0,60), name: '' };
+    if(it && typeof it.text === 'string') return { text: it.text.slice(0,60), name: typeof it.name === 'string' ? it.name.slice(0,30) : '' };
+    return null;
+  }).filter(Boolean).slice(0,300) : [];
   const rawCars = Array.isArray(safe.fahrgemeinschaften) ? safe.fahrgemeinschaften : [];
   const fahrgemeinschaften = CAR_COLORS.map(id => {
     const match = rawCars.find(c => c && c.id === id) || {};
@@ -785,15 +791,26 @@ function renderPackliste(){
 function renderMitbringen(){
   const list = document.getElementById('mitbringenList');
   const items = ghState.data.mitbringen || [];
-  list.innerHTML = items.length ? items.map((text, i) => `
+  const people = ghState.data.teilnehmer || [];
+  list.innerHTML = items.length ? items.map((it, i) => {
+    const person = it.name ? people.find(p => p.name === it.name) : null;
+    return `
     <li class="pack-item">
-      <label style="flex:1;">${escapeHtml(text)}</label>
+      <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+        ${person ? `<div class="mitbringen-avatar">${avatarImg(person.avatar,28)}</div>` : ''}
+        <span style="word-break:break-word;">${escapeHtml(it.text)}${it.name ? ` <span class="mitbringen-name">– ${escapeHtml(it.name)}</span>` : ''}</span>
+      </div>
       <button type="button" class="seat-clear" data-idx="${i}" title="Eintrag entfernen">✕</button>
-    </li>
-  `).join('') : '<li class="pack-item" style="color:var(--muted); font-style:italic; border-bottom:none;">Noch nichts eingetragen.</li>';
+    </li>`;
+  }).join('') : '<li class="pack-item" style="color:var(--muted); font-style:italic; border-bottom:none;">Noch nichts eingetragen.</li>';
   list.querySelectorAll('.seat-clear').forEach(btn => {
     btn.addEventListener('click', () => removeMitbringen(parseInt(btn.dataset.idx,10)));
   });
+
+  const select = document.getElementById('mitbringenWho');
+  const current = select.value;
+  select.innerHTML = '<option value="">– ohne Namen –</option>' + people.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join('');
+  if(people.some(p => p.name === current)) select.value = current;
 }
 
 let selectedCarId = null;
@@ -1027,6 +1044,7 @@ async function addTeilnehmer(){
   ghState.data.teilnehmer = [...(ghState.data.teilnehmer||[]), { name, avatar: pendingAvatar }];
   cancelFigurPick();
   renderTeilnehmer();
+  renderMitbringen();
   renderCars();
   const ok = await ghSave(`Teilnehmer: ${name} hinzugefügt`);
   if(ok === 'conflict'){ renderTeilnehmer(); renderPackliste(); renderMitbringen(); renderCars(); }
@@ -1055,9 +1073,11 @@ async function addPackItem(){
 
 async function addMitbringenItem(){
   const input = document.getElementById('mitbringenInput');
+  const select = document.getElementById('mitbringenWho');
   const text = input.value.trim();
   if(!text) return;
-  ghState.data.mitbringen = [...(ghState.data.mitbringen||[]), text];
+  const name = select.value || '';
+  ghState.data.mitbringen = [...(ghState.data.mitbringen||[]), {text, name}];
   renderMitbringen();
   input.value = '';
   const ok = await ghSave(`Mitbringen: ${text} hinzugefügt`);
