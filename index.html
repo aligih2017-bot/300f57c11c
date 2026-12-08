@@ -141,18 +141,21 @@
   .fg-heading{font-family:'Montserrat',sans-serif; font-weight:600; font-size:1rem; margin-bottom:10px; color:var(--terracotta); text-transform:uppercase; letter-spacing:0.06em;}
   .fg-intro{font-size:0.95rem; font-weight:600; color:var(--charcoal); margin:0 0 20px;}
   .car-lot{position:relative; width:100%; aspect-ratio:2172/724; background-image:url('bilder/parkplatz.jpg'); background-size:cover; background-position:center; border-radius:16px; overflow:hidden;}
-  .parking-spot{position:absolute; top:19%; width:13.5%; transform:translateX(-50%); display:flex; justify-content:center; cursor:pointer;}
+  .parking-spot{position:absolute; top:19%; width:12%; transform:translateX(-50%); display:flex; justify-content:center; cursor:pointer;}
   .parking-spot.empty{cursor:default;}
-  .car-mini{width:100%; height:auto; transition:transform .26s ease-in, opacity .26s ease-in;}
+  .car-mini{width:100%; height:auto; transition:transform .9s cubic-bezier(.45,0,.2,1), opacity .9s ease-in .2s;}
   .parking-spot:not(.empty):hover .car-mini{transform:translateY(-3%);}
-  .car-mini.driving-out{transform:translateY(160%); opacity:0;}
+  .car-mini.driving-out{transform:translateY(220%); opacity:0;}
   .car-detail{max-height:0; overflow:hidden; opacity:0; transition:max-height .35s ease, opacity .3s ease, margin-top .35s ease; margin-top:0;}
   .car-detail.open{max-height:760px; opacity:1; margin-top:20px;}
   .car-detail.closing{opacity:0;}
   .car-card{background:var(--offwhite); border:1px solid var(--beige-line); border-radius:16px; padding:18px; max-width:360px; margin:0 auto; display:flex; flex-direction:column; gap:12px;}
   .car-close{align-self:flex-end; background:none; border:none; color:var(--terracotta); font-weight:700; font-size:0.78rem; cursor:pointer; padding:0;}
-  .car-card-top{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center;}
-  .car-img{width:120px; height:auto;}
+  .car-card-top{display:flex; align-items:flex-start; gap:14px;}
+  .car-img{width:92px; height:auto; flex-shrink:0;}
+  .car-fahrer-box{flex:1; display:flex; flex-direction:column; gap:6px; min-width:0;}
+  .car-fahrer-label{font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--terracotta);}
+  .car-fahrer-input{width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid var(--caramel); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:700;}
   .car-seats-badge{font-size:0.82rem; font-weight:700; color:var(--terracotta);}
   .car-trip-fields{display:flex; flex-direction:column; gap:8px;}
   .car-field{padding:9px 12px; border-radius:10px; border:1px solid var(--beige-line); background:var(--offwhite); color:var(--charcoal); font-family:'Montserrat',sans-serif; font-size:0.82rem; width:100%;}
@@ -659,7 +662,8 @@ function renderCars(){
 
   const belegt = SEAT_KEYS.filter(k => (car.sitze[k]||'').trim()).length;
   const frei = SEAT_KEYS.length - belegt;
-  const seatRows = SEAT_KEYS.map(k => `
+  const otherSeats = SEAT_KEYS.filter(k => k !== 'fahrer');
+  const seatRows = otherSeats.map(k => `
     <div class="seat-row">
       <span class="seat-label">${escapeHtml(SEAT_LABELS[k])}</span>
       <input type="text" class="seat-input" data-car-id="${escapeHtml(car.id)}" data-seat="${k}" maxlength="30" placeholder="Name" value="${escapeHtml(car.sitze[k]||'')}">
@@ -670,7 +674,11 @@ function renderCars(){
       <button class="car-close" type="button" id="carCloseBtn">Zurückparken ✕</button>
       <div class="car-card-top">
         <img src="bilder/autos/auto-${car.id}.png" alt="Auto" class="car-img">
-        <div class="car-seats-badge" id="seats-badge-${escapeHtml(car.id)}">${frei} / ${SEAT_KEYS.length} Plätze frei</div>
+        <div class="car-fahrer-box">
+          <span class="car-fahrer-label">Fahrer*in</span>
+          <input type="text" class="seat-input car-fahrer-input" data-car-id="${escapeHtml(car.id)}" data-seat="fahrer" maxlength="30" placeholder="Name" value="${escapeHtml(car.sitze.fahrer||'')}">
+          <div class="car-seats-badge" id="seats-badge-${escapeHtml(car.id)}">${frei} / ${SEAT_KEYS.length} Plätze frei</div>
+        </div>
       </div>
       <div class="car-trip-fields">
         <input type="text" class="car-field" data-car-id="${escapeHtml(car.id)}" data-trip="von" maxlength="60" placeholder="Abfahrtsort" value="${escapeHtml(car.von||'')}">
@@ -707,7 +715,7 @@ function selectCar(carId){
     selectedCarId = carId;
     renderCars();
     document.getElementById('carDetail').scrollIntoView({behavior:'smooth', block:'nearest'});
-  }, img ? 260 : 0);
+  }, img ? 900 : 0);
 }
 
 async function updateCarTrip(carId, field, rawValue){
