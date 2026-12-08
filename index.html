@@ -181,6 +181,15 @@
   .car-mini{width:100%; height:auto; transition:transform .9s cubic-bezier(.45,0,.2,1), opacity .9s ease-in .2s;}
   .parking-spot:not(.empty):hover .car-mini{transform:translateY(-3%);}
   .car-mini.driving-out{transform:translateY(220%); opacity:0;}
+  .car-claimed-wrap{display:none; margin-bottom:22px;}
+  .car-claimed-wrap.show{display:block;}
+  .car-claimed-label{font-size:0.82rem; font-weight:700; color:var(--terracotta); margin-bottom:12px;}
+  .car-claimed-row{display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:22px;}
+  .claimed-spot{width:12%; min-width:70px; display:flex; flex-direction:column; align-items:center; gap:7px; cursor:pointer;}
+  .claimed-spot.empty{cursor:default; min-height:1px;}
+  .claimed-spot .car-mini{width:100%;}
+  .claimed-spot:not(.empty):hover .car-mini{transform:translateY(-3%);}
+  .claimed-name{font-size:0.74rem; font-weight:700; color:var(--charcoal); text-align:center; line-height:1.25; word-break:break-word; max-width:100%;}
   .car-detail{max-height:0; overflow:hidden; opacity:0; transition:max-height .35s ease, opacity .3s ease, margin-top .35s ease; margin-top:0;}
   .car-detail.open{max-height:1400px; opacity:1; margin-top:20px;}
   .car-detail.closing{opacity:0;}
@@ -385,6 +394,10 @@
     <div class="fahrgemeinschaft-block" style="margin-top:50px;">
       <div class="fg-heading">Fahrgemeinschaften</div>
       <p class="fg-intro">Du bist Fahrer*in – such dir ein Auto aus!</p>
+      <div class="car-claimed-wrap" id="carClaimedWrap">
+        <div class="car-claimed-label">Schon vergeben – zum Dazubuchen anklicken:</div>
+        <div class="car-claimed-row" id="carClaimedRow"></div>
+      </div>
       <div class="car-lot" id="carLot"></div>
       <div class="car-detail" id="carDetail"></div>
       <div class="status-msg" id="carStatus"></div>
@@ -802,11 +815,16 @@ let selectedCarId = null;
 
 function renderCars(){
   const lot = document.getElementById('carLot');
+  const claimedWrap = document.getElementById('carClaimedWrap');
+  const claimedRow = document.getElementById('carClaimedRow');
   const detail = document.getElementById('carDetail');
   const cars = ghState.data.fahrgemeinschaften || [];
   document.getElementById('carStatus').textContent = '';
 
-  lot.innerHTML = cars.map(car => {
+  const freeCars = cars.filter(c => !(c.sitze.fahrer||'').trim());
+  const claimedCars = cars.filter(c => (c.sitze.fahrer||'').trim());
+
+  lot.innerHTML = freeCars.map(car => {
     const isSelected = car.id === selectedCarId;
     const left = LOT_LEFT[car.id] || '50%';
     return `
@@ -816,6 +834,19 @@ function renderCars(){
     `;
   }).join('');
   lot.querySelectorAll('.parking-spot').forEach(spot => {
+    spot.addEventListener('click', () => selectCar(spot.dataset.carId));
+  });
+
+  claimedWrap.classList.toggle('show', claimedCars.length > 0);
+  claimedRow.innerHTML = claimedCars.map(car => {
+    const isSelected = car.id === selectedCarId;
+    return `
+      <div class="claimed-spot ${isSelected ? 'empty' : ''}" data-car-id="${escapeHtml(car.id)}">
+        ${isSelected ? '' : `<img src="bilder/autos/auto-${car.id}.png" alt="Auto" class="car-mini"><div class="claimed-name">${escapeHtml(car.sitze.fahrer)}</div>`}
+      </div>
+    `;
+  }).join('');
+  claimedRow.querySelectorAll('.claimed-spot').forEach(spot => {
     spot.addEventListener('click', () => selectCar(spot.dataset.carId));
   });
 
@@ -986,8 +1017,7 @@ function selectCar(carId){
     setTimeout(() => { selectedCarId = null; renderCars(); }, 260);
     return;
   }
-  const lot = document.getElementById('carLot');
-  const spot = lot.querySelector(`.parking-spot[data-car-id="${CSS.escape(carId)}"]`);
+  const spot = document.querySelector(`#carLot .parking-spot[data-car-id="${CSS.escape(carId)}"], #carClaimedRow .claimed-spot[data-car-id="${CSS.escape(carId)}"]`);
   const img = spot ? spot.querySelector('.car-mini') : null;
   if(img) img.classList.add('driving-out');
   setTimeout(() => {
