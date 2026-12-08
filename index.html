@@ -140,13 +140,12 @@
   section[id]{scroll-margin-top:72px;}
   .fg-heading{font-family:'Montserrat',sans-serif; font-weight:600; font-size:1rem; margin-bottom:10px; color:var(--terracotta); text-transform:uppercase; letter-spacing:0.06em;}
   .fg-intro{font-size:0.95rem; font-weight:600; color:var(--charcoal); margin:0 0 20px;}
-  .car-lot{display:flex; flex-wrap:wrap; justify-content:center; gap:0; background:var(--beige); border-radius:16px; padding:18px 0;}
-  .parking-spot{width:100px; min-height:92px; display:flex; align-items:center; justify-content:center; border-left:2px dashed var(--beige-line); cursor:pointer;}
-  .parking-spot:last-child{border-right:2px dashed var(--beige-line);}
+  .car-lot{position:relative; width:100%; aspect-ratio:2172/724; background-image:url('bilder/parkplatz.jpg'); background-size:cover; background-position:center; border-radius:16px; overflow:hidden;}
+  .parking-spot{position:absolute; top:22%; width:12%; transform:translateX(-50%); display:flex; justify-content:center; cursor:pointer;}
   .parking-spot.empty{cursor:default;}
-  .car-mini{width:62px; height:auto; transition:transform .26s ease-in, opacity .26s ease-in;}
-  .parking-spot:not(.empty):hover .car-mini{transform:translateY(-4px);}
-  .car-mini.driving-out{transform:translateY(90px); opacity:0;}
+  .car-mini{width:100%; height:auto; transition:transform .26s ease-in, opacity .26s ease-in;}
+  .parking-spot:not(.empty):hover .car-mini{transform:translateY(-3%);}
+  .car-mini.driving-out{transform:translateY(160%); opacity:0;}
   .car-detail{max-height:0; overflow:hidden; opacity:0; transition:max-height .35s ease, opacity .3s ease, margin-top .35s ease; margin-top:0;}
   .car-detail.open{max-height:760px; opacity:1; margin-top:20px;}
   .car-detail.closing{opacity:0;}
@@ -501,6 +500,7 @@ const GH_CONFIG = {
 };
 
 const CAR_COLORS = ['gruen','rot','blau','gelb','weiss','schwarz'];
+const LOT_LEFT = { gruen:'10.7%', rot:'23.9%', blau:'37.0%', gelb:'50.0%', weiss:'63.0%', schwarz:'76.1%' };
 const SEAT_KEYS = ['fahrer','beifahrer','fondLinks','fondRechts'];
 const SEAT_LABELS = { fahrer:'Fahrer:in', beifahrer:'Beifahrer:in', fondLinks:'Fond links', fondRechts:'Fond rechts' };
 
@@ -639,8 +639,9 @@ function renderCars(){
 
   lot.innerHTML = cars.map(car => {
     const isSelected = car.id === selectedCarId;
+    const left = LOT_LEFT[car.id] || '50%';
     return `
-      <div class="parking-spot ${isSelected ? 'empty' : ''}" data-car-id="${escapeHtml(car.id)}">
+      <div class="parking-spot ${isSelected ? 'empty' : ''}" data-car-id="${escapeHtml(car.id)}" style="left:${left};">
         ${isSelected ? '' : `<img src="bilder/autos/auto-${car.id}.png" alt="Auto" class="car-mini">`}
       </div>
     `;
