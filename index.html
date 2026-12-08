@@ -67,6 +67,9 @@
   .kicker{font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--caramel); margin-bottom:8px; display:block;}
   .sec-title{font-size:clamp(2.1rem, 5vw, 3.2rem); text-transform:uppercase; margin-bottom:34px; color:var(--charcoal);}
 
+  /* WILLKOMMEN */
+  .welcome-text{max-width:640px; font-size:1.1rem; line-height:1.75; color:var(--charcoal);}
+
   /* PROGRAMM TIMELINE */
   .timeline{position:relative; padding-left:30px; border-left:2px solid var(--caramel); max-width:640px;}
   .tl-item{position:relative; margin-bottom:38px;}
@@ -278,47 +281,32 @@
   </div>
 </header>
 
-<section id="programm">
+<section id="willkommen" style="padding-bottom:40px;">
+  <div class="wrap">
+    <span class="kicker">Bevor es losgeht</span>
+    <p class="welcome-text">Hey Peeps, ich freu mich richtig, dass ihr alle dabei seid. Für mich ist das hier kein Party-Wochenende, sondern eher ein Weekend Getaway mit guten Freunden. Keine große Nummer, einfach eine gute Zeit zusammen: leckeres Essen, lange Gespräche, dazu ein bisschen Wino und Pivo. Quality Time halt. Der Ablauf ist nur eine grobe Richtung, nichts davon ist in Stein gemeißelt. Wir schauen einfach, wonach uns ist und wie die Stimmung gerade so ist. Hauptsache entspannt, ohne Stress.</p>
+  </div>
+</section>
+
+<section id="programm" style="padding-top:0;">
   <div class="wrap">
     <span class="kicker">Ablauf</span>
     <h2 class="sec-title">Programm & Zeitplan</h2>
     <div class="timeline">
       <div class="tl-item">
-        <div class="tl-time">Fr · ab 16:00</div>
-        <div class="tl-text">Anfahrt & Ankommen</div>
-        <div class="tl-note">Zimmer beziehen und kurz chillen.</div>
+        <div class="tl-time">Freitag</div>
+        <div class="tl-text">Anfahrt & Ankommen, Zimmer beziehen, kurz chillen</div>
+        <div class="tl-note">Abends (19:00–20:00): Abendessen im Restaurant Ochsenwirt.</div>
       </div>
       <div class="tl-item">
-        <div class="tl-time">Fr · 19:00–20:00</div>
-        <div class="tl-text">Abendessen im Restaurant Ochsenwirt</div>
+        <div class="tl-time">Samstag</div>
+        <div class="tl-text">Ausschlafen, Frühstück, (Schnee-)Wanderung mit Hütteneinkehr</div>
+        <div class="tl-note">Nachmittags Spiele & Spaß und Sauna, abends Raclette.</div>
       </div>
       <div class="tl-item">
-        <div class="tl-time">Sa · Vormittag</div>
-        <div class="tl-text">Ausschlafen & Frühstück</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">Sa · Vormittag</div>
-        <div class="tl-text">(Schnee-)Wanderung mit Hütteneinkehr</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">Sa · Nachmittag</div>
-        <div class="tl-text">Spiele & Spaß</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">Sa · Nachmittag</div>
-        <div class="tl-text">Sauna</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">Sa · Abend</div>
-        <div class="tl-text">Raclette</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">So · Vormittag</div>
+        <div class="tl-time">Sonntag</div>
         <div class="tl-text">Frühstück im Das Bernhards</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">So · spätestens 10:00</div>
-        <div class="tl-text">Aufräumen & Abfahrt</div>
+        <div class="tl-note">Danach aufräumen & Abfahrt, spätestens 10:00 Uhr.</div>
       </div>
     </div>
   </div>
@@ -449,6 +437,11 @@
     <span class="kicker">In der Nähe</span>
     <h2 class="sec-title">Restaurants & Aktivitäten</h2>
     <div class="card-grid">
+      <div class="card">
+        <span class="tag">Essen</span>
+        <h3>Gasthof Ochsenwirt</h3>
+        <p>Carl-Hagen-Str. 14, Oberaudorf. Bayerische Hausmannskost, Tel. 08033&nbsp;30790. Hier ist das Abendessen am Freitag geplant.</p>
+      </div>
       <div class="card">
         <span class="tag">Essen</span>
         <h3>Das Bernhards</h3>
