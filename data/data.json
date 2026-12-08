@@ -1,17 +1,141 @@
 {
   "teilnehmer": [],
-  "fahrgemeinschaften": [],
   "packliste": [
-    {"text":"Warme Wanderschuhe","done":false},
-    {"text":"Duschhandtuch (sonst 3€/Stück beim Gastgeber dazubuchen)","done":false},
-    {"text":"Saunahandtuch","done":false},
-    {"text":"Schlafanzug & Kuscheliges","done":false},
-    {"text":"Zahnbürste & Kulturbeutel","done":false},
-    {"text":"Ohrstöpsel","done":false},
-    {"text":"Ski-/Rodelklamotten falls vorhanden","done":false},
-    {"text":"Stirnlampe oder Taschenlampe","done":false},
-    {"text":"Ladekabel","done":false},
-    {"text":"Getränke & Snacks zum Teilen","done":false},
-    {"text":"Karten- oder Brettspiel","done":false}
+    {
+      "text": "Warme Wanderschuhe",
+      "done": false
+    },
+    {
+      "text": "Duschhandtuch (sonst 3€/Stück beim Gastgeber dazubuchen)",
+      "done": false
+    },
+    {
+      "text": "Saunahandtuch",
+      "done": false
+    },
+    {
+      "text": "Schlafanzug & Kuscheliges",
+      "done": false
+    },
+    {
+      "text": "Zahnbürste & Kulturbeutel",
+      "done": false
+    },
+    {
+      "text": "Ohrstöpsel",
+      "done": false
+    },
+    {
+      "text": "Ski-/Rodelklamotten falls vorhanden",
+      "done": false
+    },
+    {
+      "text": "Stirnlampe oder Taschenlampe",
+      "done": false
+    },
+    {
+      "text": "Ladekabel",
+      "done": false
+    },
+    {
+      "text": "Getränke & Snacks zum Teilen",
+      "done": false
+    },
+    {
+      "text": "Karten- oder Brettspiel",
+      "done": false
+    }
+  ],
+  "mitbringen": [
+    {
+      "text": "QA-Test-Eintrag (wird gleich geloescht)",
+      "name": ""
+    }
+  ],
+  "fahrgemeinschaften": [
+    {
+      "id": "gruen",
+      "von": "",
+      "hin": "",
+      "rueck": "",
+      "sitze": {
+        "fahrer": "",
+        "beifahrer": "",
+        "fondLinks": "",
+        "fondRechts": ""
+      }
+    },
+    {
+      "id": "rot",
+      "von": "",
+      "hin": "",
+      "rueck": "",
+      "sitze": {
+        "fahrer": "",
+        "beifahrer": "",
+        "fondLinks": "",
+        "fondRechts": ""
+      }
+    },
+    {
+      "id": "blau",
+      "von": "",
+      "hin": "",
+      "rueck": "",
+      "sitze": {
+        "fahrer": "",
+        "beifahrer": "",
+        "fondLinks": "",
+        "fondRechts": ""
+      }
+    },
+    {
+      "id": "gelb",
+      "von": "",
+      "hin": "",
+      "rueck": "",
+      "sitze": {
+        "fahrer": "",
+        "beifahrer": "",
+        "fondLinks": "",
+        "fondRechts": ""
+      }
+    },
+    {
+      "id": "weiss",
+      "von": "",
+      "hin": "",
+      "rueck": "",
+      "sitze": {
+        "fahrer": "",
+        "beifahrer": "",
+        "fondLinks": "",
+        "fondRechts": ""
+      }
+    },
+    {
+      "id": "schwarz",
+      "von": "",
+      "hin": "",
+      "rueck": "",
+      "sitze": {
+        "fahrer": "",
+        "beifahrer": "",
+        "fondLinks": "",
+        "fondRechts": ""
+      }
+    },
+    {
+      "id": "orange",
+      "von": "",
+      "hin": "",
+      "rueck": "",
+      "sitze": {
+        "fahrer": "",
+        "beifahrer": "",
+        "fondLinks": "",
+        "fondRechts": ""
+      }
+    }
   ]
 }
