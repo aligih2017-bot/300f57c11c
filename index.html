@@ -584,14 +584,8 @@
   setInterval(render, 1000);
 })();
 
-/* ---------- Shared data via GitHub Contents API ---------- */
-const GH_CONFIG = {
-  owner: 'aligih2017-bot',
-  repo: '300f57c11c',
-  path: 'data/data.json',
-  branch: 'main',
-  token: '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'
-};
+/* ---------- Shared data via Firebase Realtime Database ---------- */
+const FIREBASE_URL = 'https://huettenwochende-default-rtdb.europe-west1.firebasedatabase.app/data.json';
 
 const CAR_COLORS = ['gruen','rot','blau','gelb','weiss','schwarz','orange'];
 const LOT_LEFT = { gruen:'10.7%', rot:'23.9%', blau:'37.0%', gelb:'50.0%', weiss:'63.0%', schwarz:'76.1%', orange:'89.4%' };
@@ -640,7 +634,7 @@ const DEFAULT_DATA = {
   mitbringen: []
 };
 
-let ghState = { sha: null, data: null, connected: false };
+let ghState = { etag: null, data: null, connected: false };
 
 function sanitizeData(data){
   const safe = data && typeof data === 'object' ? data : {};
@@ -677,55 +671,43 @@ function sanitizeData(data){
 
 async function ghLoad(){
   try{
-    const res = await fetch(`https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}?ref=${GH_CONFIG.branch}`, {
-      headers:{ Accept:'application/vnd.github+json' }
-    });
-    if(res.status === 404){
-      ghState.data = DEFAULT_DATA; ghState.sha = null; ghState.connected = true;
-      return;
-    }
+    const res = await fetch(FIREBASE_URL, { headers:{ 'X-Firebase-ETag':'true' } });
     if(!res.ok) throw new Error('load failed: ' + res.status);
+    ghState.etag = res.headers.get('ETag');
     const json = await res.json();
-    ghState.sha = json.sha;
-    ghState.data = sanitizeData(JSON.parse(decodeURIComponent(escape(atob(json.content)))));
+    ghState.data = json === null ? DEFAULT_DATA : sanitizeData(json);
     ghState.connected = true;
   }catch(e){
-    console.warn('GitHub-Datenspeicher nicht erreichbar, nutze lokale Kopie.', e);
-    ghState.data = DEFAULT_DATA;
+    console.warn('Firebase nicht erreichbar, nutze lokale Kopie.', e);
+    const local = localStorage.getItem('huette-data');
+    ghState.data = local ? sanitizeData(JSON.parse(local)) : DEFAULT_DATA;
     ghState.connected = false;
   }
 }
 
 async function ghSave(message){
-  if(!GH_CONFIG.token){
-    document.querySelectorAll('.status-msg').forEach(e => e.textContent = 'Noch nicht live verbunden – Änderung bleibt nur bei dir sichtbar, bis das Setup fertig ist.');
-    return false;
-  }
-  const body = {
-    message,
-    content: btoa(unescape(encodeURIComponent(JSON.stringify(ghState.data, null, 2)))),
-    branch: GH_CONFIG.branch
-  };
-  if(ghState.sha) body.sha = ghState.sha;
   try{
-    const res = await fetch(`https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}`, {
+    const headers = { 'Content-Type':'application/json', 'X-Firebase-ETag':'true' };
+    if(ghState.etag) headers['if-match'] = ghState.etag;
+    const res = await fetch(FIREBASE_URL, {
       method:'PUT',
-      headers:{
-        'Accept':'application/vnd.github+json',
-        'Authorization': 'Bearer ' + GH_CONFIG.token
-      },
-      body: JSON.stringify(body)
+      headers,
+      body: JSON.stringify(ghState.data)
     });
-    if(res.status === 409){
-      await ghLoad();
+    if(res.status === 412){
+      const current = await res.json();
+      ghState.data = current === null ? DEFAULT_DATA : sanitizeData(current);
+      ghState.etag = res.headers.get('ETag');
       return 'conflict';
     }
     if(!res.ok) throw new Error('save failed: ' + res.status);
-    const json = await res.json();
-    ghState.sha = json.content.sha;
+    ghState.etag = res.headers.get('ETag');
+    localStorage.setItem('huette-data', JSON.stringify(ghState.data));
     return true;
   }catch(e){
     console.error(e);
+    localStorage.setItem('huette-data', JSON.stringify(ghState.data));
+    document.querySelectorAll('.status-msg').forEach(el => el.textContent = 'Nicht erreichbar – Änderung bleibt vorerst nur bei dir sichtbar.');
     return false;
   }
 }
