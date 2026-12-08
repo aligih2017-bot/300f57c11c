@@ -46,12 +46,7 @@
       "done": false
     }
   ],
-  "mitbringen": [
-    {
-      "text": "QA-Test-Eintrag (wird gleich geloescht)",
-      "name": ""
-    }
-  ],
+  "mitbringen": [],
   "fahrgemeinschaften": [
     {
       "id": "gruen",
